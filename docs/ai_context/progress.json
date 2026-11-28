@@ -1,0 +1,1127 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-11-23T08:12:27.795449+00:00",
+  "active_phase": "LOCAL_MANUAL_OPERATIONS",
+  "phase_status": "COMPLETE_LOCAL_PROFILE",
+  "task_id": "LOCAL-MANUAL-OPERATIONS-20261123",
+  "task_status": "COMPLETE",
+  "scope": "User-authorized Windows manual review/export workflow; no automatic CMS publication, no new cloud or migration-executor phase.",
+  "scope_excludes": [
+    "External API acceptance and real article QA",
+    "Cloud deployment",
+    "Public website writes",
+    "Historical production cutover/isolation authorization"
+  ],
+  "checkpoint": {
+    "task_id": "LOCAL-MANUAL-OPERATIONS-20261123",
+    "source_root": "D:\\htd-seo-ai-command-center",
+    "evidence": "logs/operations_20261123/result.json",
+    "report": "docs/OPERATIONS_ACCEPTANCE_2026-11-23.md",
+    "source_manifest": "logs/operations_20261123/source_final.json",
+    "backup": "data/backups/operations_20261123_before",
+    "test_result": "FULL_1157_PASS_66_MODULES;LOCAL_UI_RENDER_VERIFIED;NO_LIVE_API_OR_ARTICLE_QA_ACCEPTANCE",
+    "source_archive": {
+      "path": "exports/htd-seo-local-manual-20261123-source.zip",
+      "sha256": "90bfd58fb7666f855b43dab8b736cab78fb5f33d7587eef3d861223cdd605569",
+      "files": 224,
+      "contains_business_data": false,
+      "contains_credentials": false,
+      "current_credentials_scanned_locally": true
+    }
+  },
+  "completed_tasks": [
+    {
+      "id": "P0-MEM-001",
+      "status": "DONE",
+      "result": "Minimal manifest, architecture/dependency map, policy decisions, resumable progress and historical baseline initialized."
+    },
+    {
+      "id": "P1-SAFE-WP-001",
+      "status": "DONE",
+      "result": "Legacy write implementations isolated; Docker exclusions and fail-closed check added; 114 targeted tests and private migration PASS. Actual Docker build/image NOT_VERIFIED."
+    },
+    {
+      "id": "P1-QA-002",
+      "status": "DONE",
+      "result": "QA14 checkpoint/cache/retry/recovery hardened; 124 targeted and 587 full tests PASS. Production reviews untouched and not accepted as LIVE."
+    },
+    {
+      "id": "P1-WORKER-003",
+      "status": "DONE",
+      "result": "Worker health, scheduler fencing, no UI autostart, emergency controls and receipt-aware recovery validated. 196 targeted PASS; final 51 module results 624 PASS after test-only module27 rerun. Initial full invocation had 2 fixture failures."
+    },
+    {
+      "id": "P2-CATEGORY-001",
+      "status": "DONE",
+      "result": "693 final module results PASS (51 modules in full run plus complete category rerun); initial full invocation timed out at 480 seconds. Mock category engine validated; live writes hard-disabled."
+    },
+    {
+      "id": "P3-KEYWORD-001",
+      "status": "DONE",
+      "result": "Five-scope cached keyword/cluster/link/roadmap engine validated: 62 new, 177 targeted, one complete 755-case full run PASS. No execution/CMS/live-performance acceptance."
+    },
+    {
+      "id": "P3-AI-SEARCH-002",
+      "status": "DONE",
+      "result": "Five-category AIO cache/citation gaps and local verified-fact proposals with full QA/local approval/P2 draft handoff validated. 62 new, 324 targeted, one complete 817-case full run PASS; no live measurement/public write."
+    },
+    {
+      "id": "P4-TRAFFIC-001",
+      "status": "DONE",
+      "result": "Seven channel draft types, scoped consent, mock receipt recovery and cached session attribution validated; 444 targeted and 913 full PASS. No live channels/traffic/publication."
+    },
+    {
+      "id": "P5-GROWTH-001",
+      "status": "DONE",
+      "result": "Five-scope scoped baselines, descriptive replan proposals and mock receipt-gated experiments; 49 new, 337 unique targeted and 962 full PASS."
+    },
+    {
+      "id": "P6-LIVE-001",
+      "status": "DONE",
+      "result": "Read-only acceptance complete: 962 full PASS, 2 extra fixtures PASS; 16 production required tables missing, no LIVE authorization, Docker image unverified. Production NO-GO."
+    },
+    {
+      "id": "P7-DB-001",
+      "status": "DONE",
+      "result": "Consistent production Online Backup and current-copy migration/idempotency/constraints/restore/startup verified; 423 final targeted PASS. No production migration. Metadata seed side effects documented."
+    },
+    {
+      "id": "P7-DB-002",
+      "status": "DONE_PREFLIGHT_FINDINGS_CUTOVER_BLOCKED",
+      "result": "Read-only schema/path/ACL/disk/host preflight, 24 tests PASS; operator/quiescence/executor/window/expiry unresolved. No production action."
+    },
+    {
+      "id": "P7-DIAG-001",
+      "status": "DONE",
+      "result": "Workspace/permissions/git/search/prototype/checkpoint diagnosis completed; no technical write blocker or forcing runner found."
+    },
+    {
+      "id": "P7-DB-003",
+      "status": "DONE_COPY_ONLY",
+      "result": "Schema-only private-copy executor implemented with 32 unit and 166 integration PASS; no production writes/approval."
+    },
+    {
+      "id": "P7-DB-004",
+      "status": "REVIEW_COMPLETED_FAILED",
+      "result": "Full994 PASS, but fresh fixtures reproduce two HIGH identity races; source unchanged, actual production unaffected, cutover NO-GO."
+    },
+    {
+      "id": "P7-DB-005",
+      "status": "COMPLETED_PARTIALLY_FIXED",
+      "result": "F1/F2 retained-identity and C1 concurrency fixes,70 unit/166 integration/1032 final full PASS; independent bounded review PASS, namespace residual and production NO-GO."
+    },
+    {
+      "id": "P7-DB-006",
+      "status": "LOCAL_IMPLEMENTATION_COMPLETE_SAFETY_BLOCKED",
+      "result": "COW generation-only staging, crash/restore/identity tests; N1 HIGH OPEN, no production commit/replace or overall acceptance"
+    },
+    {
+      "id": "P7-DB-007",
+      "status": "DECISION_AND_EVIDENCE_COMPLETE_N1_BLOCKED",
+      "result": "Actual byte exposure and late receipt race confirmed; C conditional design only;24 targeted/160 integration PASS; runtime unchanged, N1 OPEN, production NO-GO"
+    },
+    {
+      "id": "FINAL-TASK-1",
+      "status": "LOCAL_REHEARSAL_AND_FINAL_DECISION_COMPLETE_NO_GO",
+      "result": "Schema16/backup/restore/idempotency/crash fixture PASS; actualsameSID N1 attack under DACL succeeds; anonymous controls inconclusive; final runbook+independent QA NO-GO"
+    },
+    {
+      "id": "FINAL-TASK-2",
+      "status": "FINAL_ACCEPTANCE_CONCLUDED_GO_LOCAL_ONLY",
+      "result": "337+116+2PASS; actualcached2URLanalysis/proposalsQA14pending;mockapprovalgatecontrol; noLIVE/productionwrite; report/checkpointcomplete"
+    },
+    {
+      "id": "LOCAL-MANUAL-OPERATIONS-20261123",
+      "status": "COMPLETE",
+      "result": "Windows manual workflow implemented and activated; full1157 PASS; 59 existing business tables preserved, standalone local server healthy and runtime STOPPED; credentials unchanged."
+    }
+  ],
+  "remaining_blockers": [
+    {
+      "id": "B-GIT",
+      "status": "LIMITATION_WITH_HASH_FALLBACK",
+      "description": "No Git repository; commit/diff unavailable."
+    },
+    {
+      "id": "B-WP-LEGACY",
+      "status": "RESOLVED_LOCAL_SOURCE_AND_STATIC_BUILD_GUARD",
+      "description": "Both entry points disabled; original text backed up; Docker exclusion and build refusal tested. Image acceptance tracked separately."
+    },
+    {
+      "id": "B-CAMERA-E2E",
+      "status": "NOT_VERIFIED",
+      "description": "Camera execution plan not run; no new verified CMS receipt."
+    },
+    {
+      "id": "B-QA",
+      "status": "MOCK_RECOVERY_VALIDATED_PRODUCTION_NOT_VERIFIED",
+      "description": "Recovery software validated; production drafts not reviewed or changed in this task. Old-protocol proof cannot satisfy the new rules."
+    },
+    {
+      "id": "B-TAXONOMY",
+      "status": "IMPLEMENTED_MOCK_VALIDATED_LIVE_NOT_VERIFIED",
+      "description": "Two-category adapter/field approval/conditional receipt/rollback implemented and tested; real mapping/Rank Math/server concurrency/rendering unverified, all live category writes hard-disabled."
+    },
+    {
+      "id": "B-CLOUD",
+      "status": "NOT_DEPLOYED",
+      "description": "No cloud deployment independent of PC."
+    },
+    {
+      "id": "B-DOCKER-IMAGE-VERIFY",
+      "status": "NOT_VERIFIED_ENVIRONMENT",
+      "description": "Docker daemon unavailable; real context/build/final image not verified."
+    },
+    {
+      "id": "B-WORKER-LIVE",
+      "status": "NOT_VERIFIED_PRODUCTION_NOT_STARTED",
+      "description": "Standalone worker code validated with isolated tests; real production service/auto-start intentionally not activated. Web-process-only worker cannot survive web server exit."
+    },
+    {
+      "id": "B-KEYWORD-LIVE-ACCEPTANCE",
+      "status": "NOT_VERIFIED_LOCAL_MOCK_ONLY",
+      "description": "No new live Google/SERP measurements, user acceptance of rule-based clusters or ranking outcome; roadmap consent cannot trigger execution/CMS."
+    },
+    {
+      "id": "B-AI-SEARCH-LIVE",
+      "status": "NOT_VERIFIED_LOCAL_MOCK_ONLY",
+      "description": "No new real AIO/citation/production-content/rich-result acceptance; AI Mode unsupported; three new taxonomy scopes remain local-only."
+    },
+    {
+      "id": "B-DISTRIBUTION-LIVE",
+      "status": "NOT_VERIFIED_LOCAL_MOCK_ONLY",
+      "description": "Live adapters/OAuth/account permission, real asset/consent and full GA4 acquisition require separate implementation/acceptance; no traffic result measured."
+    },
+    {
+      "id": "B-GROWTH-LIVE",
+      "status": "NOT_VERIFIED_LOCAL_MOCK_ONLY",
+      "description": "Live deployment receipt adapter/readback not implemented; Current GSC cache supports web/ALL device/ALL country only; Requires complete fresh property data and correct conversion/timezone configuration; no controlled experiment or AI conversion attribution"
+    },
+    {
+      "id": "B-P6-MIGRATION",
+      "status": "SUPERSEDED_FOR_D_WORKSPACE",
+      "detail": "16 required tables absent from production DB; rehearse current-copy migration/restore and obtain cutover approval before opening app.",
+      "resolution": "Current D: DB already had16 tables; added missing Workbench table only, preserved all old business rows; no historical cutover capability granted."
+    },
+    {
+      "id": "B-P6-LIVE-AUTH",
+      "status": "NOT_VERIFIED",
+      "detail": "No P6-specific LIVE authorization; GSC/GA4/WP/SerpApi quota/data/property/term metadata not called."
+    },
+    {
+      "id": "B-P6-OPERATIONS",
+      "status": "NOT_VERIFIED",
+      "detail": "Local UI health not connected; no production worker HEALTHY proof; no cloud deployment."
+    },
+    {
+      "id": "B-P6-DOCKER",
+      "status": "NOT_VERIFIED",
+      "detail": "Docker daemon unavailable; no actual build/image inspection."
+    },
+    {
+      "id": "B-P6-WRITE-ADAPTERS",
+      "status": "BLOCKED",
+      "detail": "Category LIVE writes hard-disabled; organic publisher and Growth LIVE receipt integrations absent; separate implementation/approval required."
+    },
+    {
+      "id": "B-P6-LIVE-CONTENT",
+      "status": "NOT_VERIFIED",
+      "detail": "No real article full QA, CMS receipt, public category change or measured traffic/citation outcome accepted."
+    },
+    {
+      "id": "B-P7-CUTOVER-APPROVAL",
+      "status": "WAITING_FOR_SEPARATE_APPROVAL",
+      "detail": "Current-copy rehearsal PASS; production still missing 16 tables. Approve window/stop writers/fresh backup/migration/seed metadata changes/verification/rollback separately."
+    },
+    {
+      "id": "B-P7-PREFLIGHT",
+      "status": "BLOCKED_CUTOVER",
+      "detail": "Quiescence/process/Task Scheduler identity not verified; Operator/write permissions not verified; Schema-only executor task not authorized/implemented; Window/operator/expiration and operation permissions missing; Startup seed effects need explicit decision"
+    },
+    {
+      "id": "B-P7-COPY-ONLY-LIMIT",
+      "status": "PRODUCTION_NOT_IMPLEMENTED_OR_AUTHORIZED",
+      "detail": "P7-DB-003 copy executor is implemented; historical proposal no longer current. Production capability and startup seed policy require separate scope/approval; PENDING cutover envelope unchanged."
+    },
+    {
+      "id": "B-P7-DB004-TOCTOU",
+      "status": "REMEDIATED_FOR_RETAINED_IDENTITY_ONLY",
+      "detail": "Original F1/F2 closed within bounded pinned identity scope; namespace residual remains, see P7-DB-005 evidence."
+    },
+    {
+      "id": "B-P7-DB005-NAMESPACE",
+      "status": "SUPERSEDED_BY_P7_DB006",
+      "detail": "Universal protected namespace/alias isolation not guaranteed; require operational isolation and separate review before wider scope; Private-copy final write not crash-atomic; recovery uses a new verified copy, never old-capability resume; Actual production operator/window/fresh maintenance backup/writers/TaskScheduler/authenticated approval and earlier LIVE/startup blockers unresolved",
+      "superseded_by": "B-P7-DB006-N1"
+    },
+    {
+      "id": "B-P7-DB006-N1",
+      "status": "BLOCKED_HIGH_OPEN_RECONFIRMED_P7_DB007",
+      "detail": "Global hardlink/namespace isolation unproven; production commit/rollback/replacement unavailable; host power-loss and operational isolation NOT_VERIFIED",
+      "latest_evidence": "logs/p7_db_007_independent_alias_bytes.json"
+    },
+    {
+      "id": "B-P7-DB007-ISOLATION",
+      "status": "BLOCKED_NOT_ESTABLISHED",
+      "detail": "Distinct trusted OS principal/private pre-creation DACL/effective access and handle isolation, verified quiescence, controlled deployment/rollback not established. C design does not close N1."
+    },
+    {
+      "id": "FINAL-OPERATIONAL-ISOLATION",
+      "status": "NO_GO_N1_HIGH_OPEN",
+      "detail": "SameSIDpeer actualaliasread succeeds underDACL; dedicatedprincipal effectiveisolation and controlledproductiondeployment/rollback unaccepted. This is a final readiness blocker, not authorization for more executor phases."
+    },
+    {
+      "id": "FINAL-LIVE-READ-NOT-VERIFIED",
+      "status": "LAST_APPROVED_PACKET_COMPLETED_BLOCKED_NO_RETRY",
+      "detail": "14Nov exact read grant was used once, two reserved attempts/no HTTP responses; expired. No new LIVE permission. Historical report/evidence preserved."
+    },
+    {
+      "id": "LOCAL-TEST-SAFETY-REVIEW",
+      "status": "RESOLVED_CURRENT_WORKSPACE",
+      "detail": "Automatic review rejected quick batch twice: active production worker/scheduler writes, full imported-path isolation not independently established. Do not execute alternate test commands to bypass.",
+      "resolution": "No active production jobs/worker leases; native offline config guard and audit guard; real quick and complete full run PASS. Historical rejections retained in old reports."
+    }
+  ],
+  "next_task": {
+    "status": "OPERATOR_CAN_BEGIN_USING_LOCAL_APP",
+    "description": "Follow OPERATIONS_WINDOWS.md: explicit connection checks and fresh sync, then scoped Agent Plan, full QA and manual export. No next phase, live writes, paid fallback or cloud deployment inferred."
+  },
+  "resume_instructions": [
+    "Read progress and manifest first.",
+    "Verify Git status/diff if available; otherwise validate relevant file hashes against manifest and verified checkpoint.",
+    "Open only changed/relevant symbols and direct dependencies.",
+    "Do not start proposed product work as if it was already approved.",
+    "Update manifest, baseline evidence and progress after each task."
+  ],
+  "validation": {
+    "status": "PASS_LOCAL_MANUAL_PROFILE",
+    "full_tests": 1157,
+    "modules": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "static_python_files": 192,
+    "snapshot_ui": 8,
+    "local_app_http": 200,
+    "production_business_data_preserved": true,
+    "credentials_unchanged": true,
+    "real_api_or_article_qa_acceptance": false
+  },
+  "checkpoint_history": [
+    {
+      "task_id": "P0-MEM-001",
+      "phase": "PHASE_0_MEMORY_BASELINE",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "release_sha256": "26872031a125893251a32875312a9ce7d025b793180fe0747123c082d069c67a",
+      "manifest_sha256": "325b03112cc7a94fb702dfebfcf360f0b3c05e6206706474355c8178d35951f7",
+      "test_baseline_sha256": "1565c49b6827b8425b24e14b356598d17d7b7ba5d3d2ee5a1d4c185ef04b5d22",
+      "memory_document_hashes": {
+        "architecture.md": "bda06858199d29fc841d0b5c58828e0860fca876f98168f38e017535878c97fa",
+        "decisions.md": "db4412e274c0b587c277c715c313274b46e3f77f24ff27a1ac92ddbd1d95a701"
+      },
+      "test_result": "PASS_MEMORY_VALIDATION_ONLY; runtime suite historical, not rerun"
+    },
+    {
+      "task_id": "P1-SAFE-WP-001",
+      "phase": "PHASE_1_WORDPRESS_WRITE_SAFETY",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "scripts/update_post_4529_perfect.py": "d15af9416be8b35ab69e8240acd4330674f6a69679470efcc3c3fa6e58bc36b5",
+        "scripts/regenerate_draft_63.py": "d15af9416be8b35ab69e8240acd4330674f6a69679470efcc3c3fa6e58bc36b5",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "tests/test_49_wp_legacy_isolation.py": "bed4cc1e056e68d22d7e10c31423852e43f983047f2e72225043469efaecdc3b"
+      },
+      "manifest_sha256": "c10fb59eed5b5a506d33b93af79a8cc045c8f7739365df232d3598885b6da34d",
+      "test_baseline_sha256": "c3c6e0dbce026603a0cb44f1ffeaca0509f5d9a7c3fc42afc6a6ddb103341d07",
+      "memory_document_hashes": {
+        "architecture.md": "bda06858199d29fc841d0b5c58828e0860fca876f98168f38e017535878c97fa",
+        "decisions.md": "74037cebedbf173c29def47014a3a7f018ab013e9dc0ba2e0e11de817df5a886"
+      },
+      "test_result": "114_TARGETED_PASS; PRIVATE_MIGRATION_PASS; DOCKER_BUILD_NOT_VERIFIED; FULL_REGRESSION_NOT_RUN",
+      "evidence": "logs/p1_safe_wp_results.json",
+      "evidence_sha256": "5d818190b7880bb455f58ff37c372cf229fababea3ef7b9a9652ee37127bd6f1",
+      "rollback_backup": "data/backups/p1_safe_wp_20261112_091412",
+      "rollback_caution": "Original legacy implementations are unsafe and must not be restored to an executable runtime path; backup is for history/diff only."
+    },
+    {
+      "task_id": "P1-QA-002",
+      "phase": "PHASE_1_QA14_RECOVERY",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "services/independent_reviewer.py": "c00c3b66ac8ff55eeff32e244578d419a06ace1cc03e05478faf4f7436707b5f",
+        "services/groq_free_review.py": "f4c773070af0e071ef0c0ccd96629c95c192a28bbb14909c5b0f4a48d8301300",
+        "services/qa_recovery.py": "3b0a0c27c0436222e3bc56ed1ceee5ca266ee9fb2f21d67d570b5ff0d02635eb",
+        "connectors/groq_llm.py": "3091647fe24b049370bf856acc4d341953939e7ed2b34e9f5c0321bdebc0b6e3",
+        "tests/test_28_groq_reviewer.py": "b91b32b160d6cc88e6ae006579ac1c610767af39687e2471e4a2de6d5108e417",
+        "tests/test_50_qa14_recovery.py": "afb1d932934c0b3d00f3b2a25b6785b10390f377b2f755df393ccb0bf285f15e"
+      },
+      "manifest_sha256": "aed0cb2c7004d4a021819d3b7ebda0ca0e35a3092202f84c657ae0932f448471",
+      "test_baseline_sha256": "c3a68c7522038a7d45ecb88822803108e18397ed8fe40b60d97506d8cee24054",
+      "memory_document_hashes": {
+        "architecture.md": "bda06858199d29fc841d0b5c58828e0860fca876f98168f38e017535878c97fa",
+        "decisions.md": "2e57401477c89370fc99720a7581c1bb6728fb07432ff173e76f2fceb0462d4b"
+      },
+      "test_result": "124_TARGETED_PASS; 587_FULL_PASS; PRIVATE_MIGRATION_PASS; PRODUCTION_QA_NOT_VERIFIED",
+      "evidence": "logs/p1_qa_002_results.json",
+      "evidence_sha256": "359c7df2efcd9b391f16b21576f16a9f3ecb13617a799398d64bed4b086260cd",
+      "rollback_backup": "data/backups/p1_qa_002_20261112_095423",
+      "rollback_caution": "Preserve protected configuration/data; do not reinterpret old reviewer protocols or historical approvals as new valid QA."
+    },
+    {
+      "task_id": "P1-WORKER-003",
+      "phase": "PHASE_1_WORKER_RELIABILITY",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/orchestrator.py": "b1a70ff38f03453a72640ea967309421dbd3a417ac4d8de45bfb9d0dde78dd7f",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "ui/sidebar.py": "d7ff88b023316015471deaa16e3109dd2670a7927d039b0fab3443701bb9656a",
+        "pages/00_Automation_Center.py": "e10e4063360691417532f61e4068809b2a868443963504a82ce9d36f26a7af40",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "tests/test_19_recovery_safety.py": "fe6ac61bd63230f121423ba856339101a3df66be1fe6c026fdce60e3fecaa48a",
+        "tests/test_27_partial_sync_dependencies.py": "4cd6d5fbbd628f13961b08c3239b335a29b23667e52c031e10d3e21461e0a18d",
+        "tests/test_51_worker_reliability.py": "5c0b6c34505fdaad2dc348bc1474415e94b8fd22938f472726652ff929721fb4"
+      },
+      "manifest_sha256": "6e331f2be4968975839b1d2128641188fa238e90e637926ff25e0082da28840e",
+      "test_baseline_sha256": "99eaa5b1723938b89bd76e0b23ac9fc53336c562a4920680bffd75dcc80dedba",
+      "memory_document_hashes": {
+        "architecture.md": "c0b1a1db84359caab7ce4419a10b63f9b24e8b9a06ceae3939c0ed29e25de30e",
+        "decisions.md": "261a6bce34b77e05e3a088b09921684b1bd8e9e8e970233a48a9b83ab72f61fd"
+      },
+      "test_result": "196_TARGETED_PASS; INITIAL_FULL_624_WITH_2_FIXTURE_FAILURES; MODULE27_RERUN_10_PASS; FINAL_624_MODULE_TESTS_PASS; PRIVATE_MIGRATION_PASS; PRODUCTION_NOT_STARTED",
+      "evidence": "logs/p1_worker_003_results.json",
+      "evidence_sha256": "009c58425361728e9a38b5a25126aef8b276e2132b90ea5a54ab41424ff28dee",
+      "rollback_backup": "data/backups/p1_worker_003_20261112_135618",
+      "rollback_caution": "Do not clear NEEDS_RECONCILIATION or emergency markers to force write retries; preserve receipt/checkpoint/approval evidence. Do not restore UI autostart without explicit authorization."
+    },
+    {
+      "task_id": "P2-CATEGORY-001",
+      "phase": "PHASE_2_CATEGORY_GROWTH",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/models.py": "640a1d743db8848159c9e6d95a5f8e6c62db0526ff5d47301094cc41f8fb0546",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/qa_pipeline.py": "f0616251b2b68dd8837c7a15826878baf96a121437c8184da461b1d3b982e581",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "ui/sidebar.py": "49b09a60c85e94e68abb18dd86448e3339522dfa27f4cd1ac15a677fa647cc77",
+        "pages/13_SEO_Growth_Center.py": "e85bba59860b7e902c0c62ef7d406d9aa8296fc0ee8a9ca970474a830322ced5",
+        "tests/test_52_category_growth.py": "2ee5cb1e36a09aa3b48ce724f6344a104f302b5cbec19ef127c56f4341d14f21"
+      },
+      "manifest_sha256": "2560c0cd2b509200b22795160c8f8ce32ae9d9a59b4fb9edd1f28d6b9483f662",
+      "test_baseline_sha256": "4b58d4c8091392e36043886e00275d3d77c4d7160017b085767adaafcdacf945",
+      "memory_document_hashes": {
+        "architecture.md": "8e014c2fbf6ea64a244f758ae9932ac9113a0426d581c15eeb5fcab527144ff2",
+        "decisions.md": "d96587c1ec757a12a05217be4f74b98c34a6984d5a9589dcd88f0c410a76e5fb"
+      },
+      "test_result": "INITIAL_FULL_TIMEOUT_480; FINAL_52_MODULE_RESULTS_693_PASS; 68_NEW_CATEGORY_PASS; PRIVATE_MIGRATION_PASS; LIVE_NOT_VERIFIED",
+      "evidence": "logs/p2_category_001_results.json",
+      "evidence_sha256": "3c85938f5aa02078e1bfaede625f2575c812a3702e2e4d9e99ca879167bde0af",
+      "rollback_backup": "data/backups/p2_category_001_20261112_143847",
+      "rollback_caution": "Restore only task source from backup; preserve snapshot/approval/receipt evidence. Never delete production tables or clear unknown receipts to force POST retries."
+    },
+    {
+      "task_id": "P3-KEYWORD-001",
+      "phase": "PHASE_3_KEYWORD_INTELLIGENCE",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/models.py": "bd8f33eb37cd660e0a27874b3e9ada64492d34b0399a11fb73c9659f540f796a",
+        "services/content_matcher.py": "7725a2796076c860de604c9e155edc839ba4925cd10dd5c3c6107f1925fe9d4a",
+        "services/opportunity_scorer.py": "6bd81f0af42923076a52c7faa2153dc586eaa814db54881aa2b98d82fb4d353d",
+        "services/task_planner.py": "574dda7645bae6df242a8a75ae54fb339f22aca4f6852c84d2011b23a7a83313",
+        "services/internal_links.py": "88d545dfd3581419da50457f0febba67ee62d4c64492e12ccf3f890b0b891459",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "ui/keyword_growth.py": "3f6f31c91daded5156a439446986cdd38c928f1f7ffad09920270673ffccb3aa",
+        "pages/13_SEO_Growth_Center.py": "ed840af2c23944e7066fe6e859696d76d973ed72efda45e7f77def044d62e608",
+        "tests/test_52_category_growth.py": "7a35e299a2a4b6a29920b3cc0852c77459ed6adbe0eb091e9cb32c04fafd7885",
+        "tests/test_53_keyword_intelligence.py": "b3cbcfd7a47d94ca05f9c15a760f070c93d1b2c84f907c744d9d8a1fb3f71276"
+      },
+      "manifest_sha256": "3645fb7bd21c0221c74c7142ed2a7cca0f0dc0c4756c858803ee142127f2f211",
+      "test_baseline_sha256": "111ad0fdedb9330db312ae0d2c690b0bc787a3bdb225f261a8f23e2e5944a74c",
+      "memory_document_hashes": {
+        "architecture.md": "d1a4bb6b1ba333d8f6b8c99ad6b4d21a082c5c0ce97038c4a1daec1dc3d370e3",
+        "decisions.md": "c8875e98ccadfcff069f4a82ed958425fb8f9ceb47391502faad69c06a09065f"
+      },
+      "test_result": "177_TARGETED_PASS; 755_FULL_PASS_53_MODULES; 62_NEW_KEYWORD_PASS; PRIVATE_MIGRATION_PASS; LIVE_NOT_VERIFIED",
+      "evidence": "logs/p3_keyword_001_results.json",
+      "evidence_sha256": "c4d618a53fdfe0515e6f560d2c501a464f64ddd33ad6351ea85b5c9166463d7b",
+      "rollback_backup": "data/backups/p3_keyword_001_20261112_222605",
+      "rollback_caution": "Restore task source from backup only; preserve all report/roadmap/approval/receipt history. No production DB changes were made; do not drop tables or reset queued work."
+    },
+    {
+      "task_id": "P3-AI-SEARCH-002",
+      "phase": "PHASE_3_AI_SEARCH",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/models.py": "9bc08cdc89f6e6e2b79bc2623dd3c8eb7de5e111ecfbfa88ff2bb84fe01f7efa",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "services/page_auditor.py": "7deb0b17f9ed689275183bb44994df3e615796803f1c84a2ad99531ec4cc1d9b",
+        "services/content_generator.py": "8062cc8f834fc0feca7b9e82a3161524fa4ba3a573d15cc6314d53e39deb8616",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "ui/ai_search.py": "f858807cbf6aebe46bc3e3f637819e57457a9f5b247e8a6a1f4314f8e8d91940",
+        "pages/13_SEO_Growth_Center.py": "a8e072461780c27093925f975a4c39d1f7ab637f65177de241e1daba7b735d23",
+        "pages/08_WordPress_Drafts.py": "6191617ff50a08ed364f8285e7192d5469a80f467825a82daa2b551a853dfa0d",
+        "tests/test_52_category_growth.py": "8168a42a18495371f337e09196a4edbf12ee4140b9e8cb7fcf6199050c4fc623",
+        "tests/test_54_ai_search_growth.py": "297cc754ebd7ee32f2854c5c415862b9d221ce84a86743b7abbb56c14efb8137"
+      },
+      "manifest_sha256": "16904ecd7031cca59ce3de0715e8d345b20b7e062bbed7fceef0de38cfd174a4",
+      "test_baseline_sha256": "981b397ce7c8708eeaec86572f45adc887e84154d6f4cade141175af90eded30",
+      "memory_document_hashes": {
+        "architecture.md": "f4e9e6d4c1c32f7b2c8d2f463d6be11fe6d00834782695da0e981acd2f5be1f2",
+        "decisions.md": "3b8c021d0099138c6a4af29d01291582791d65070cf071e0ed4d7fb63ac175c6"
+      },
+      "test_result": "324_TARGETED_PASS; 817_FULL_PASS_54_MODULES; 62_NEW_AI_SEARCH_PASS; PRIVATE_MIGRATION_PASS; LIVE_NOT_VERIFIED",
+      "evidence": "logs/p3_ai_search_002_results.json",
+      "evidence_sha256": "e0c963a4128498db8c90d5dd5e4cff33f994f00d00b8d3fbbe9d948b38845ff8",
+      "rollback_backup": "data/backups/p3_ai_search_002_20261112_230806",
+      "rollback_caution": "Restore task source only; preserve observations/proposal/review/consent history. No production DB writes were made. Never convert local AI approval into CMS permission."
+    },
+    {
+      "task_id": "P4-TRAFFIC-001",
+      "phase": "PHASE_4_TRAFFIC_DISTRIBUTION",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/models.py": "6ddde8ea8e8abd6d0622a3ed1c7d2f9bb4eaf9828904ac4ef5336c6c4c540ca3",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "services/task_planner.py": "9698a089c9ebb0e096a379ff9d926ebccd048c1f2c7aa929055b7e1d85209e32",
+        "pages/13_SEO_Growth_Center.py": "a532d6aef0332c8cc964b699e042e498a4b0bf15bbf66336001361eacad7ae16",
+        "tests/test_52_category_growth.py": "ebada94dd371e654c9d60d902552525b1cf06d176cd8c404b250130d0dceea97",
+        "connectors/distribution.py": "198f8c49658a8519d217363190761ee19e7a49c31a3e83d4d864fed559309e8b",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "ui/distribution.py": "e3f18d4bd3909339770cd4a592353b2116f9a25a7da54da072e79c59c6b9cbcb",
+        "tests/test_55_distribution.py": "ab58717b351e856eccf86fde8bc9a85da00116427e8417d83798f3c6bb5b982c"
+      },
+      "manifest_sha256": "fda76ecc7269c2758565d66be7da47f912557e827bc3eb4804803987d269897a",
+      "test_baseline_sha256": "4b8a80fbbd56ead5a660713a0473468c46eb0a6c1fa4127bb1021785d8769bfb",
+      "memory_document_hashes": {
+        "architecture.md": "a88fe8d5eb249d80d1b8c3cb6d5c887f0c805ce06431325f86254936527b6301",
+        "decisions.md": "5a431cfa64a94a0ac64cb24a3ef6c3fbe12c11434633346a329e41b382910ffd"
+      },
+      "test_result": "444_TARGETED_PASS; 913_FULL_PASS_55_MODULES; 96_NEW_DISTRIBUTION_PASS; PRIVATE_MIGRATION_PASS; LIVE_NOT_VERIFIED",
+      "evidence": "logs/p4_traffic_001_results.json",
+      "evidence_sha256": "7fa269c303fdf9e26130ce14baecb83096fc4ef701dbf9ca4b97d82cf5b05c32",
+      "rollback_backup": "data/backups/p4_traffic_001_20261113_001003",
+      "rollback_caution": "Restore task source only; preserve campaign/review/approval/receipt history. No production DB changes. No approval transfer to LIVE."
+    },
+    {
+      "task_id": "P5-GROWTH-001",
+      "phase": "PHASE_5_GROWTH_MEASUREMENT",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660"
+      },
+      "manifest_sha256": "0be61c3f772a23c0c31326e4ccca7052f37dde1942190c75e436d98f5d45de93",
+      "test_baseline_sha256": "1e9cf48c41ba1f465371e7d437b5e3b093f0a61458db21f00067f1d418b0022b",
+      "memory_document_hashes": {
+        "architecture.md": "4967b3d4a757dae29fd0a22f619b7fd9c1937442d019f46c6443ca04f5746b47",
+        "decisions.md": "d23d0e91782096d62bf2de129ae584a5883b93537503d2b0393c8ca69960729e"
+      },
+      "evidence": "logs/p5_growth_001_results.json",
+      "evidence_sha256": "9a86d86b2aa428447475f68d42b98d7b17e33ce8c0703b240f5b304c4e331ef3",
+      "test_result": "49_NEW_PASS; 337_UNIQUE_TARGETED_PASS; 962_FULL_PASS_56_MODULES; MIGRATION_PASS; LIVE_NOT_VERIFIED",
+      "rollback_backup": "data\\backups\\p5_growth_001_20261113",
+      "rollback_caution": "Rollback source only; preserve all baseline/experiment/approval/receipt/outcome history. No production DB changes."
+    },
+    {
+      "task_id": "P6-LIVE-001",
+      "phase": "PHASE_6_ACCEPTANCE",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660"
+      },
+      "manifest_sha256": "1768da3f561b440be1edd059eb10f19ed9ba4ee7368e79c4648fffd488756f34",
+      "test_baseline_sha256": "43ddc23c21d2cc8d75f95bfce5e8bc41e01972b149b43766a82345bf448cfd91",
+      "memory_document_hashes": {
+        "architecture.md": "6fbccc8ce2f8c1191262c553931f2c0c90058643d555a46e00c07f79542c325f",
+        "decisions.md": "c81eb5f9703b610d335b117a63cd537ab79cf2643d34b08170725eb4784a7bbb"
+      },
+      "test_result": "962_FULL_PASS_56_MODULES; 2_E2E_RESTORE_PASS; LIVE_NOT_VERIFIED; PRODUCTION_NO_GO",
+      "evidence": "logs/p6_live_001_results.json",
+      "evidence_sha256": "68d6b25b759d4eab1a04e163642a77e47b27bafa4dcb09fc99c240a4592e67f2",
+      "rollback_backup": "data/backups/p6_live_001_20261113",
+      "rollback_caution": "No runtime/production DB changes. Preserve historical evidence; no stage/job/approval automatically authorized."
+    },
+    {
+      "task_id": "P7-DB-001",
+      "phase": "PHASE_7_DB_READINESS",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e"
+      },
+      "manifest_sha256": "18854beee0af5353cd4a4a7f7250bdaa09943f7ce98d7477608db2555f50f697",
+      "test_baseline_sha256": "914a80c76d3375875ca12f4edb6436cdbbb46e8c0834d83b63db63a9a00636aa",
+      "memory_document_hashes": {
+        "architecture.md": "fedc940373e90275ae4cc7f1331e246516f97a62470ea11bc7577c8329490fe0",
+        "decisions.md": "c2373903b0b17306d4c79c57860439f17252d737e801c635b15646e609d8b40d"
+      },
+      "evidence": "logs/p7_db_001_results.json",
+      "evidence_sha256": "f5baad9ddc4732624a5c18a692ddec41af6b9534fc75569ab1c1ae75e887f2ab",
+      "test_result": "423_FINAL_TARGETED_PASS; 3_COPY_APPTEST_PAGES_PASS; BACKUP_MIGRATION_RESTORE_WAL_PASS; PRODUCTION_UNCHANGED",
+      "backup_path": "C:\\Users\\Admin\\Downloads\\htd-seo-ai-command-center\\data\\backups\\p7_db_001_20261113_092411_52ad41c6\\production_online_backup_verified.db",
+      "backup_sha256": "08e7f9355a441d4bfd792a2ef2738add23b9fb0b3dcbb9187b22d7536655a90b",
+      "rollback_backup": "C:\\Users\\Admin\\Downloads\\htd-seo-ai-command-center\\data\\backups\\p7_db_001_20261113_092411_52ad41c6\\memory_before",
+      "rollback_caution": "Do not restore production or launch app from this checkpoint. Backup is rehearsal cohort; fresh frozen-writer backup/approval required for real cutover."
+    },
+    {
+      "task_id": "P7-DB-002",
+      "phase": "PHASE_7_CUTOVER_PREFLIGHT",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e"
+      },
+      "manifest_sha256": "226cf3f6efb8751dcf5f9c70404c4e1960bb257b59b308fd6592fd59c941d37c",
+      "test_baseline_sha256": "2b8410dd8eaa21260302eb7144e49f03735b36725e7c9bf7146be5190cda3a1f",
+      "memory_document_hashes": {
+        "architecture.md": "70c5dcf7465e6a26c35f818f15ef283f7c56d21e8adc8a0d25761d706ebb7872",
+        "decisions.md": "24ecab6fcc3103d13bd0091e5a81ebd42611aa21455142c292d5001e0f1a7d6f"
+      },
+      "test_result": "24_PREFLIGHT_TESTS_PASS; CUTOVER_BLOCKED; NO_PRODUCTION_CHANGES_OR_NEW_BACKUP",
+      "evidence": "logs/p7_db_002_results.json",
+      "evidence_sha256": "7585b85006509dab6ad05673ae2e8bfc4cc575d73a6f3c18009a7a097a1116b0",
+      "rollback_backup": "logs/p7_db_002_memory_before.json",
+      "rollback_caution": "Memory snapshot only, not a production DB backup. No cutover/backup/start-stop/write authorized."
+    },
+    {
+      "task_id": "P7-DB-003",
+      "phase": "PHASE_7_SCHEMA_ONLY_COPY_EXECUTOR",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "0deaccb60fe8d01a83361ae34521ec43b45321c72e403f4a34e60b0781d8188c",
+        "tests/test_57_schema_only_executor.py": "4f170a7682183fe29537216c3f873ff8a8feed7e69b9b5fa145263783fcdec1e"
+      },
+      "manifest_sha256": "2ac3a6ad98c5d8188ab6dadd2d7789288db86cb19cb9126c9fd7be127aa5fb9f",
+      "test_baseline_sha256": "def6d33e0e801f6e5284803a54601bda489cf4084c99014e46771f87dd28b921",
+      "memory_document_hashes": {
+        "architecture.md": "00934b1a7fe86198d0eaf5b9215c8a7e76d864479065fbb3adbc5dd8d8c329cb",
+        "decisions.md": "8e1386b6739b2d585a07b9c57e081bf1f6d8abf623c42a34c59972ef202f8881"
+      },
+      "evidence": "logs/p7_db_003_results.json",
+      "evidence_sha256": "8a333b5b7b56a5b54cf2cb4cd39c8f980d903589d1f8a1e21d50f95e0c794d60",
+      "test_result": "32_NEW_UNIT_PASS; 166_INTEGRATION_PASS; COPY_ONLY_EXECUTOR_IMPLEMENTED; PRODUCTION_UNCHANGED",
+      "rollback_backup": "logs/p7_db_003_memory_before.json",
+      "rollback_caution": "New module/test only; no production DB migration or cutover permission. Preserve historical approval/evidence."
+    },
+    {
+      "task_id": "P7-DB-004",
+      "phase": "PHASE_7_EXECUTOR_INDEPENDENT_REVIEW",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "0deaccb60fe8d01a83361ae34521ec43b45321c72e403f4a34e60b0781d8188c",
+        "tests/test_57_schema_only_executor.py": "4f170a7682183fe29537216c3f873ff8a8feed7e69b9b5fa145263783fcdec1e"
+      },
+      "manifest_sha256": "e76aa3f68dd9d127ce4a011c2ff705973ef3e7f395636cec47b4b689eac0e8ad",
+      "test_baseline_sha256": "c969ffefbe9265d369f2f29f3981735460f430c8efb66b187e779c38eb066e47",
+      "memory_document_hashes": {
+        "architecture.md": "81896dabdb91f01290651d99f56f240a15ae52259d1d639b4e5f6b708ae9cb3b",
+        "decisions.md": "a275bb1fc258b5487b9a9bfeb9d4d4a3b362d347734e9f5583a17b509da4f3fe"
+      },
+      "evidence": "logs/p7_db_004_results.json",
+      "evidence_sha256": "0d8e42b3092d81176c805cb3fb921cb0f6f0f65677d5278c71890f388590c2c2",
+      "test_result": "994_FULL_PASS_57_MODULES;13_REVIEW_FIXTURES_COMPLETED;REVIEW_FAILED_F1_F2_CONFIRMED",
+      "rollback_backup": "logs/p7_db_004_memory_before.json",
+      "rollback_caution": "Memory only. Source intentionally unchanged, do not execute write/cutover from this checkpoint. Full PASS does not clear safety findings."
+    },
+    {
+      "task_id": "P7-DB-005",
+      "phase": "PHASE_7_IDENTITY_RACE_FIX",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "878b6c1dcc12378ea748390cfda385a239d4872546ecc9d6b9c04771675448ce",
+        "tests/test_57_schema_only_executor.py": "622f07bd1178e0dd812a415da8019b852b892412cd8512311645b7fedd8b5da6",
+        "core/sqlite_file_identity.py": "63ebd5bf3487968197e3f0fc969332776509da0a1997a5d85759ed942d0cc710",
+        "tests/test_58_identity_race_fixes.py": "dc865591e212490c38f4d5a81042d8fcde527a72cd8bf0a65e0b443e561d1e7d"
+      },
+      "manifest_sha256": "5f32b2ab81df73d9df8123cfc1a434aab2b0efcb9425de7115d596137742b84e",
+      "test_baseline_sha256": "99a4695f006052dd82b8371620274eb039301bda17d0837e20492ea074d29998",
+      "memory_document_hashes": {
+        "architecture.md": "9d5bf606b2a508664f8c57c5fbc1d4b0ccb0890284a56bd02ed6e74c7395d3ff",
+        "decisions.md": "7c9372d05f89e6e1804a2f43c436d1cf9e4e37546494e5ad94fd10cecaeb1f23"
+      },
+      "evidence": "logs/p7_db_005_results.json",
+      "evidence_sha256": "1f5e829769df2c45ae056825749abc1ff99001640d4392ef5a7ba2275787e48a",
+      "test_result": "70_UNIT_PASS;166_INTEGRATION_PASS;1032_FINAL_FULL_PASS;F1_F2_C1_BEFORE_FAIL_AFTER_PASS;PARTIALLY_FIXED_PRODUCTION_NO_GO",
+      "rollback_backup": "logs/p7_db_005_memory_before.json",
+      "rollback_caution": "No production DB change. Do not restore/migrate production or grant approval. Memory backup only; preserve red/incomplete/native residual evidence."
+    },
+    {
+      "task_id": "P7-DB-006",
+      "phase": "PHASE_7_CRASH_SAFE_ARCHITECTURE",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "099ffa48f47675b7663f76a75aa4be4803c55a34d765d8728c2aa726b9d63dc5",
+        "tests/test_57_schema_only_executor.py": "6fd55974dec5c426d647b804ef97abdab564112d079c48bbbbd27a516adae8ac",
+        "core/sqlite_file_identity.py": "96b8b2aa65a6afb19eeb090b5990f8c007d40139119535ed4a2fa606c5e8e081",
+        "tests/test_58_identity_race_fixes.py": "0a3a0c4ad30218c77b18dfd33437f7ba497461462182060a377921684e2d6cb7",
+        "tests/test_59_crash_safe_generations.py": "46964ef1698bc54e3e476fe1eb375fd341fabfa76bc459e6d457e6918914d814"
+      },
+      "manifest_sha256": "8ad5ee7394f0e79ab4f82ac50993d43f677651ce710496497fd84575e09c05e7",
+      "test_baseline_sha256": "9ec8a696db8a7f8e4dd93a9b6e4f477b2114529b13175e9712801730a017c4de",
+      "memory_document_hashes": {
+        "architecture.md": "7b8f9030a065f9d09dbf932cfcf22326364f14f47929dde1d9f26bc626f67993",
+        "decisions.md": "2c82ee0188d949a25bd8063dc36f8dfe56b3990cf621a73b41db0ee0cb1b902f"
+      },
+      "evidence": "logs/p7_db_006_results.json",
+      "evidence_sha256": "21fb363eb025dd95bd15f6ed513695aa497a16327c9f763ea7cef69ee918a186",
+      "report_sha256": "ee67b07b4f6623826dd812d7fede60311a7b0b16273aae19b1f90d2eac1ba299",
+      "test_result": "97_TARGET_PASS;180_INTEGRATION_PASS;1059_FULL_PASS;GLOBAL_HIGH_OPEN_PRODUCTION_NO_GO",
+      "rollback_backup": "logs/p7_db_006_memory_before.json",
+      "rollback_caution": "Memory only; no production migration or cutover occurred. No approval or automatic next task."
+    },
+    {
+      "task_id": "P7-DB-007",
+      "phase": "PHASE_7_HARDLINK_CUTOVER_DECISION",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "099ffa48f47675b7663f76a75aa4be4803c55a34d765d8728c2aa726b9d63dc5",
+        "tests/test_57_schema_only_executor.py": "6fd55974dec5c426d647b804ef97abdab564112d079c48bbbbd27a516adae8ac",
+        "core/sqlite_file_identity.py": "96b8b2aa65a6afb19eeb090b5990f8c007d40139119535ed4a2fa606c5e8e081",
+        "tests/test_58_identity_race_fixes.py": "0a3a0c4ad30218c77b18dfd33437f7ba497461462182060a377921684e2d6cb7",
+        "tests/test_59_crash_safe_generations.py": "46964ef1698bc54e3e476fe1eb375fd341fabfa76bc459e6d457e6918914d814",
+        "tests/test_60_hardlink_cutover_decision.py": "5c2309fb4d0e072a0061dfaf4ecdc1ff99e5858277620e89cb6f769be4cd46b5"
+      },
+      "manifest_sha256": "f86c1d1fdc4df1703748f88272942dde93abcf9a5ae9a01d187ed92e62ecc064",
+      "test_baseline_sha256": "7fb056726c665dc08e3aa6056250de87af417e5cfff88b7c840467c78adbfc29",
+      "memory_document_hashes": {
+        "architecture.md": "7d4ff1f14bc62d38bc6326d750e95bc18ff90a552cfb1f85eefb5a87a35637c5",
+        "decisions.md": "cabc387b9f85d06d9f919befe0ad353f21eef2aa9ab9f8b039d05375624b82d3"
+      },
+      "evidence": "logs/p7_db_007_results.json",
+      "evidence_sha256": "43d4f5eb2241e6c68a678a01e2d4e0255054125f1dd479682cf28ae713ae50a0",
+      "report_sha256": "8dd0dadcb9e160728087837e382c9ca56749c102779978de6d33471f97bb8e64",
+      "test_result": "24_TARGETED_PASS;160_INTEGRATION_PASS;FULL_NOT_RUN_RUNTIME_UNCHANGED;N1_OPEN_HIGH_PRODUCTION_NO_GO",
+      "rollback_backup": "logs/p7_db_007_memory_before.json",
+      "rollback_caution": "Memory-only snapshot. No production write occurred, no approval granted; no automatic cutover or next task."
+    },
+    {
+      "task_id": "FINAL-TASK-1",
+      "phase": "PHASE_7_HARDLINK_CUTOVER_DECISION",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "099ffa48f47675b7663f76a75aa4be4803c55a34d765d8728c2aa726b9d63dc5",
+        "tests/test_57_schema_only_executor.py": "6fd55974dec5c426d647b804ef97abdab564112d079c48bbbbd27a516adae8ac",
+        "core/sqlite_file_identity.py": "96b8b2aa65a6afb19eeb090b5990f8c007d40139119535ed4a2fa606c5e8e081",
+        "tests/test_58_identity_race_fixes.py": "0a3a0c4ad30218c77b18dfd33437f7ba497461462182060a377921684e2d6cb7",
+        "tests/test_59_crash_safe_generations.py": "46964ef1698bc54e3e476fe1eb375fd341fabfa76bc459e6d457e6918914d814",
+        "tests/test_60_hardlink_cutover_decision.py": "5c2309fb4d0e072a0061dfaf4ecdc1ff99e5858277620e89cb6f769be4cd46b5",
+        "tests/offline_windows_fixture.py": "fc61a1d68a43308cd22f7d294b8835b64249619ce553ed6932c65dd7afefbdbc",
+        "tests/test_61_final_offline_readiness.py": "e8b6a0e5f123908d0e3bb90170b90fd3f4bd9cc68ea2049540e475ea45ab9a9a"
+      },
+      "manifest_sha256": "f7a51a870cce7b4a0abc18952ee445efa5ab245075cd56e48b176a13d2456716",
+      "test_baseline_sha256": "617eab67525f6628c00b0e6ea5b356ed49950edfdc61bcf3c7bf2fc4ad48ee50",
+      "memory_document_hashes": {
+        "architecture.md": "95686fea17f82a0fa499dde2e383ecc70776b40311c7b921d57e5734c15833c0",
+        "decisions.md": "bcb8736eb8493d61467301bce75fbbe0e69c8059245bd814fc2b9e206ffcaf7b"
+      },
+      "evidence": "logs/final_task1_results.json",
+      "evidence_sha256": "660978c30503f95a62545e9c7bb07e598d8561544552627fdc9612553c7ff565",
+      "report_sha256": "a3f9271151d544a4745aa04fb6d77a38695b58ece0033ad9e46cdcd708eae2d9",
+      "migration_manifest_sha256": "396ecae503e9fbd85f452932d6bba7bb6ca27e7282364b8679bb5e2d8b549927",
+      "test_result": "10_FINAL_TARGETED_PASS;76_RELATED_PASS;FULL_NOT_RUN_RUNTIME_UNCHANGED;N1_OPEN_HIGH;NO_GO_FINAL_DECISION",
+      "rollback_backup": "logs/final_task1_memory_before.json",
+      "rollback_caution": "Memory only. No production migration or service actions; no approval or automatic task2."
+    },
+    {
+      "task_id": "FINAL-TASK-2",
+      "phase": "PHASE_7_HARDLINK_CUTOVER_DECISION",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "099ffa48f47675b7663f76a75aa4be4803c55a34d765d8728c2aa726b9d63dc5",
+        "tests/test_57_schema_only_executor.py": "6fd55974dec5c426d647b804ef97abdab564112d079c48bbbbd27a516adae8ac",
+        "core/sqlite_file_identity.py": "96b8b2aa65a6afb19eeb090b5990f8c007d40139119535ed4a2fa606c5e8e081",
+        "tests/test_58_identity_race_fixes.py": "0a3a0c4ad30218c77b18dfd33437f7ba497461462182060a377921684e2d6cb7",
+        "tests/test_59_crash_safe_generations.py": "46964ef1698bc54e3e476fe1eb375fd341fabfa76bc459e6d457e6918914d814",
+        "tests/test_60_hardlink_cutover_decision.py": "5c2309fb4d0e072a0061dfaf4ecdc1ff99e5858277620e89cb6f769be4cd46b5",
+        "tests/offline_windows_fixture.py": "fc61a1d68a43308cd22f7d294b8835b64249619ce553ed6932c65dd7afefbdbc",
+        "tests/test_61_final_offline_readiness.py": "e8b6a0e5f123908d0e3bb90170b90fd3f4bd9cc68ea2049540e475ea45ab9a9a",
+        "logs/final_task2_prepare_cache.py": "39da843bc4fbd1b63f47e17b795b25df9416410df413f594f7b7daf7722fe292",
+        "logs/final_task2_local_acceptance.py": "a90bdc36b9b7716f2bf65d6c8d29d065ac5dfa243a27a815109965d30e23cc09"
+      },
+      "manifest_sha256": "6f85b3892c5fb1b7762fc160da97a729cce977806f11817db820c199d49b4b15",
+      "test_baseline_sha256": "6e2705dcf8a1275a39892bc7300b3e6af0ab9563a92aabb86cee100f743df627",
+      "memory_document_hashes": {
+        "architecture.md": "10eee8d4cb6e7e6113162ca4be2c309dbbc7259cd321ab348302016dc17c7545",
+        "decisions.md": "ec7555d4368be93a5aefab3b0a30601eb7691619a825f94d8119bd1d94a23f8b"
+      },
+      "evidence": "logs/final_task2_results.json",
+      "evidence_sha256": "80bd5c23b6ce0af54773364404f840748f7f8d7d1ed071f9989ea199595343de",
+      "report_sha256": "c18dbc06c3ad4f75805709730011fe22eb2308a5b8259a194779077bad8199d2",
+      "test_result": "455_TARGETED_ACCEPTANCE_PASS;FULL_NOT_RUN_RUNTIME_UNCHANGED;GO_LOCAL_ONLY;LIVE_NOT_VERIFIED;PRODUCTION_WRITE_NO_GO",
+      "rollback_backup": "logs/final_task2_memory_before.json",
+      "rollback_caution": "Memory only; never restore/migrate production or infer approval from GO_LOCAL."
+    },
+    {
+      "task_id": "LIVE-READ-ONLY-ACCEPTANCE",
+      "phase": "PHASE_7_HARDLINK_CUTOVER_DECISION",
+      "commit": null,
+      "hash_algorithm": "SHA-256",
+      "source_hashes": {
+        "core/automation_runtime.py": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+        "core/scheduler.py": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+        "scripts/automation_worker.py": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+        "services/qa_pipeline.py": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+        "services/independent_reviewer.py": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+        "services/human_wp_delivery.py": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56",
+        "services/agent_draft_delivery.py": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4",
+        "connectors/wordpress.py": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40",
+        "connectors/woocommerce_categories.py": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+        "services/category_seo.py": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+        "services/distribution.py": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+        "services/growth_measurement.py": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+        "services/keyword_intelligence.py": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+        "services/ai_search.py": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+        "services/content_generator.py": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af",
+        "connectors/gsc.py": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+        "connectors/ga4.py": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+        "connectors/serpapi.py": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+        "Dockerfile": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+        ".dockerignore": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+        "core/models.py": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+        "pages/13_SEO_Growth_Center.py": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb",
+        "tests/test_52_category_growth.py": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+        "ui/growth_measurement.py": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+        "tests/test_56_growth_measurement.py": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+        "core/db.py": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161",
+        "core/config.py": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601",
+        "scripts/recovery_verify.py": "3b1a02d384086d422587988406435671731a6eb0cd98bba0e0dfd9735a82882e",
+        "app.py": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e",
+        "core/schema_only_migration.py": "099ffa48f47675b7663f76a75aa4be4803c55a34d765d8728c2aa726b9d63dc5",
+        "tests/test_57_schema_only_executor.py": "6fd55974dec5c426d647b804ef97abdab564112d079c48bbbbd27a516adae8ac",
+        "core/sqlite_file_identity.py": "96b8b2aa65a6afb19eeb090b5990f8c007d40139119535ed4a2fa606c5e8e081",
+        "tests/test_58_identity_race_fixes.py": "0a3a0c4ad30218c77b18dfd33437f7ba497461462182060a377921684e2d6cb7",
+        "tests/test_59_crash_safe_generations.py": "46964ef1698bc54e3e476fe1eb375fd341fabfa76bc459e6d457e6918914d814",
+        "tests/test_60_hardlink_cutover_decision.py": "5c2309fb4d0e072a0061dfaf4ecdc1ff99e5858277620e89cb6f769be4cd46b5",
+        "tests/offline_windows_fixture.py": "fc61a1d68a43308cd22f7d294b8835b64249619ce553ed6932c65dd7afefbdbc",
+        "tests/test_61_final_offline_readiness.py": "e8b6a0e5f123908d0e3bb90170b90fd3f4bd9cc68ea2049540e475ea45ab9a9a",
+        "logs/final_task2_prepare_cache.py": "39da843bc4fbd1b63f47e17b795b25df9416410df413f594f7b7daf7722fe292",
+        "logs/final_task2_local_acceptance.py": "a90bdc36b9b7716f2bf65d6c8d29d065ac5dfa243a27a815109965d30e23cc09",
+        "logs/live_ro_acceptance.py": "dd572a0710c04bea93fde8533453aded6701709aa15a860bb9df19f16e7feaea",
+        "logs/test_live_ro_preapproval.py": "e91128d8a54456f029ffb4e6caf1924357c140b9a3ab4c7ae4dae14d62b751cf"
+      },
+      "manifest_sha256": "ac838fa9bc24ca7fe223abbbc12e8e33ba08263b8e441a74b4b73683334e9447",
+      "test_baseline_sha256": "517d437dabb82def62352841645ad4a3e1028dc65a5cfaef041dd6c6cf8f8f5b",
+      "memory_document_hashes": {
+        "architecture.md": "2833f175a7b641aad417034fd9979234ba47b697762b1261ef754cbc8f57a09a",
+        "decisions.md": "4a7780740911b3d0a3fb335bf573b324df6e09e8d7b0ac2daa645159225b369f"
+      },
+      "evidence": "logs/live_readonly_pending_results.json",
+      "evidence_sha256": "b61b148fd375efcb0adcb63b8a3358db3450af47bf61a5ef512b4248fa31b439",
+      "plan_hash": "c776d6aa2016f33160a9e7f9c5fbe47a78f328e4bcca07932d5a70a46be8fc3a",
+      "test_result": "43_PREAPPROVAL_PASS;0_LIVE_CALLS;APPROVAL_PENDING",
+      "rollback_backup": "logs/live_readonly_memory_before.json"
+    }
+  ],
+  "active_scope_note": "Older N1/cutover findings remain open for that historical executor/deployment scope. Active D: local manual app has a complete schema and explicit no-write profile; do not re-report the old16-table absence as current D: state."
+}

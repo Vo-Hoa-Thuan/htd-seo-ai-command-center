@@ -1,0 +1,17 @@
+flowchart TD
+    DATA[GSC / GA4 / sitemap / MASTER PRODUCT] --> CONTEXT[Ngữ cảnh và bằng chứng HTD]
+    GOAL[Bạn nhập mục tiêu] --> OPTIONS[Ollama đề xuất phương án]
+    CONTEXT --> OPTIONS
+    OPTIONS --> CHOICE[Bạn chọn phương án]
+    CHOICE --> PLAN[Plan có URL, đề tài và dependency]
+    PLAN --> CONSENT[Bạn duyệt Plan]
+    CONSENT --> WORKER[Worker kiểm tra điều kiện và thực hiện]
+    WORKER --> CONTENT[Viết hoặc tối ưu, lưu phiên bản]
+    CONTENT --> QA[QA 01–14 và Groq phúc khảo toàn bài]
+    QA -->|Thiếu bằng chứng| BLOCK[Giữ HOLD / BLOCKED / NOT_VERIFIED]
+    QA -->|Chờ quota| WAIT[Lưu checkpoint, tiếp tục khi tới lượt]
+    WAIT --> QA
+    QA -->|Đủ QA| REVIEW[Bạn xem và duyệt nội dung]
+    REVIEW --> ZIP[Tải HTML, metadata, QA và hướng dẫn]
+    ZIP --> WP[Bạn tự cập nhật đúng bài hoặc danh mục WordPress]
+    WP --> VERIFY[Kiểm tra trang render, index và số liệu sau thay đổi]

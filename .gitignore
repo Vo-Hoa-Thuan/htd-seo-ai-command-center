@@ -1,0 +1,48 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.enc
+*client_secret*.json
+*credentials*.json
+
+# Database & Local Storage
+_reset_archive/
+data/
+logs/
+exports/
+scratch/
+sample_data/
+attachments/
+docs/screenshots/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.zip
+**/secrets.toml
+
+# Python Bytecode & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.codex/
+.agents/
+.aws/

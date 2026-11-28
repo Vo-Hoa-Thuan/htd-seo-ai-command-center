@@ -1,0 +1,35 @@
+# Linux single-server template. Not a public deployment or a free server grant.
+# Ollama must run on this server's loopback; a PC-hosted Ollama will not suffice.
+services:
+  web:
+    build: .
+    image: htd-seo-agent:cloud
+    init: true
+    network_mode: host
+    env_file: .env.cloud
+    environment: &cloud_environment
+      SQLITE_PATH: /app/data/htd_seo.db
+      OLLAMA_BASE_URL: http://127.0.0.1:11434
+      WP_READ_ONLY_MODE: 'true'
+      ALLOW_AUTOPUBLISH: 'false'
+      WP_ALLOW_DIRECT_PUBLISH: 'false'
+    command: [streamlit, run, app.py, --server.address=127.0.0.1, --server.port=8501, --server.headless=true, --browser.gatherUsageStats=false]
+    volumes: &cloud_volumes
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./exports:/app/exports
+      - ./secrets:/app/secrets
+      - ./sample_data:/app/sample_data:ro
+    restart: unless-stopped
+    stop_grace_period: 30s
+  worker:
+    image: htd-seo-agent:cloud
+    build: .
+    init: true
+    network_mode: host
+    env_file: .env.cloud
+    environment: *cloud_environment
+    command: [python, -B, scripts/automation_worker.py, --service, --restore]
+    volumes: *cloud_volumes
+    restart: unless-stopped
+    stop_grace_period: 30s

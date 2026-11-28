@@ -1,0 +1,1404 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-11-23T08:12:27.795449+00:00",
+  "scope": "MINIMAL_SELECTED_MODULES_NOT_FULL_REPOSITORY",
+  "source_of_truth": "source code; memory requires hash validation",
+  "hash_algorithm": "SHA-256",
+  "git": {
+    "available": false,
+    "commit": null,
+    "diff_status": "UNAVAILABLE_NOT_A_GIT_REPOSITORY",
+    "fallback": "file hashes and verified existing archive"
+  },
+  "release_checkpoint": {
+    "path": "exports/htd-seo-agent-camera-priority-20261109.zip",
+    "sha256": "26872031a125893251a32875312a9ce7d025b793180fe0747123c082d069c67a",
+    "declared_files": 175,
+    "matched_files": 175,
+    "differences": [],
+    "verification": "HASH_ONLY_NO_FULL_SOURCE_CONTEXT_RELOAD",
+    "comparison_is_historical": true,
+    "changed_release_files_since_baseline": [
+      ".dockerignore",
+      "Dockerfile",
+      "connectors/groq_llm.py",
+      "core/automation_runtime.py",
+      "core/orchestrator.py",
+      "core/scheduler.py",
+      "pages/00_Automation_Center.py",
+      "scripts/automation_worker.py",
+      "services/agent_draft_delivery.py",
+      "services/groq_free_review.py",
+      "services/human_wp_delivery.py",
+      "services/independent_reviewer.py",
+      "services/qa_recovery.py",
+      "tests/test_19_recovery_safety.py",
+      "tests/test_27_partial_sync_dependencies.py",
+      "tests/test_28_groq_reviewer.py",
+      "ui/sidebar.py",
+      "core/models.py",
+      "connectors/wordpress.py",
+      "services/qa_pipeline.py",
+      "services/content_matcher.py",
+      "services/opportunity_scorer.py",
+      "services/task_planner.py",
+      "services/internal_links.py",
+      "pages/13_SEO_Growth_Center.py",
+      "tests/test_52_category_growth.py",
+      "connectors/serpapi.py",
+      "services/page_auditor.py",
+      "services/content_generator.py",
+      "pages/08_WordPress_Drafts.py",
+      "connectors/ga4.py"
+    ]
+  },
+  "dependency_snapshot": {
+    "method": "AST local imports including function-local imports",
+    "modules": 36,
+    "caveat": "import graph is not execution order",
+    "last_incremental_update": {
+      "task_id": "P5-GROWTH-001",
+      "selected_modules": 6,
+      "method": "AST selected files; unchanged prior snapshot retained"
+    }
+  },
+  "modules": [
+    {
+      "path": "app.py",
+      "function": "Streamlit entry and dashboard",
+      "sha256": "adcb572227d6eb770802fb079084561aa3d2fa5dcf160e32434a8aa46d2df176",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "direct_local_imports": [
+        "core.config",
+        "core.db",
+        "services.incremental_sync",
+        "services.task_planner",
+        "ui.charts",
+        "ui.components",
+        "ui.sidebar",
+        "ui.surfaces",
+        "ui.theme",
+        "ui.topbar"
+      ],
+      "previous_checkpoint_sha256": "8736da0dbbef080389cd1b61c766b1ad54fe7aea1f703fff23eb4aef1af28d1e"
+    },
+    {
+      "path": "run_windows.bat",
+      "function": "Windows launcher entry",
+      "sha256": "3137a90857b0e5cbe69efc769b1d8f1bf042dac609273910c2e6442f9c46c96c",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "requirements.txt",
+      "function": "Python dependency manifest",
+      "sha256": "51ab03bb910208314dbd017d98b0d0b65828dffde3404207a3352e23e7bb390b",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "scripts/launch_app.ps1",
+      "function": "Reuse or start local Streamlit",
+      "sha256": "b5280767e8db9795de24ad6ecd737508f69fb49d590b1d56b4b75c56f8d94071",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "b7315c7a2d0b1f0c16d3e1f0b347ace73fa859d79242c0c9908cc1bf4b76fdd5"
+    },
+    {
+      "path": "scripts/automation_worker.py",
+      "function": "Independent explicit-restore service with finite-duration and pre-signalled shutdown checks",
+      "sha256": "22531a89ee9c375b73b06b984f66b86529dd26558dab7f6e8c1e59704370fe38",
+      "status": "VERIFIED_FINAL_MODULE_BASELINE_624",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-WORKER-003",
+      "direct_local_imports": [
+        "core.automation_runtime",
+        "core.db",
+        "core.orchestrator",
+        "core.scheduler"
+      ]
+    },
+    {
+      "path": "core/config.py",
+      "function": "Environment settings and provider selection",
+      "sha256": "313a802b673180b698b469a9e48f178bdecdd5b3be5db3c6ef29826052a577b0",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "2ccc43182c31082aaf20fd10e20f5b401b12d0e1e8ad4cc4b8bd47eef576d601"
+    },
+    {
+      "path": "core/db.py",
+      "function": "SQLite access and migrations",
+      "sha256": "fc2e3acf03ea55dba43ced8e069597ffa20dcfc73e5899da221856e73922df99",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "e69f484fb66f3c220a8b986e89d137f34a9be9b6b3cae4146985eeb51852a161"
+    },
+    {
+      "path": "core/models.py",
+      "function": "61-table additive SQLite schema including three growth measurement tables",
+      "sha256": "8d44a95fc68353333937555045ec7bb64bf6f71a6856879421e978559ee17e42",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_ACTION",
+      "updated_by_task": "P5-GROWTH-001",
+      "direct_local_imports": [],
+      "previous_checkpoint_sha256": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee"
+    },
+    {
+      "path": "core/approvals.py",
+      "function": "Payload-bound human approval and mandatory review checks",
+      "sha256": "a38a4d06d88c351d008329fb117f55cc469c0ba1d1b8b7f97df38b5fb89d864f",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "core/automation_runtime.py",
+      "function": "Read-only worker health, fenced leases, emergency control and receipt-aware crash recovery",
+      "sha256": "9a75ff7cdcaa008c6cf932aa23b5f59e896808300b04fe98da1f432adfa5a3df",
+      "status": "VERIFIED_FINAL_MODULE_BASELINE_624",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "direct_local_imports": [
+        "core.db",
+        "core.orchestrator",
+        "core.scheduler"
+      ],
+      "updated_by_task": "P1-WORKER-003"
+    },
+    {
+      "path": "core/orchestrator.py",
+      "function": "Independent worker heartbeat, safe controls, valid-checkpoint retry and uncertain-write hold",
+      "sha256": "2b139fb1fe4abf8813d638cecbb1525477f163b93fb6b7f41035b29f599328f4",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "direct_local_imports": [
+        "connectors.ga4",
+        "connectors.gsc",
+        "connectors.wordpress",
+        "core.approvals",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.logging_utils",
+        "core.workflow_progress",
+        "services.agent_draft_delivery",
+        "services.agent_schedule",
+        "services.agent_wait",
+        "services.autonomous_seo",
+        "services.competitor_monitor",
+        "services.content_generator",
+        "services.content_matcher",
+        "services.content_optimization",
+        "services.opportunity_scorer",
+        "services.page_auditor",
+        "services.qa_pipeline",
+        "services.qa_recovery",
+        "services.seo_agent",
+        "services.sitemap_crawler"
+      ],
+      "updated_by_task": "P1-WORKER-003",
+      "previous_checkpoint_sha256": "b1a70ff38f03453a72640ea967309421dbd3a417ac4d8de45bfb9d0dde78dd7f"
+    },
+    {
+      "path": "core/scheduler.py",
+      "function": "Exclusive scheduler ticks, saved-intent admission and read-only schedule views",
+      "sha256": "a8d12254c2352a29fb453cfe65315a0a0f9b53ae2683552c6df7b73f966508d7",
+      "status": "VERIFIED_FINAL_MODULE_BASELINE_624",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "direct_local_imports": [
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.logging_utils",
+        "core.orchestrator",
+        "services.agent_draft_delivery",
+        "services.qa_recovery"
+      ],
+      "updated_by_task": "P1-WORKER-003"
+    },
+    {
+      "path": "core/token_budget.py",
+      "function": "Token and cost ledger limits",
+      "sha256": "1cc9c45ccf498668b487614ff12f422563e948f52bffdc6097290418194f2b90",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "services/seo_agent.py",
+      "function": "Goal analysis, options, execution plans and tool allowlist",
+      "sha256": "9b054ed3c007f1e36e6137a67235f65a59ed527a0bf93c0b799ba53835b61e7a",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "direct_local_imports": [
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.workflow_progress",
+        "services.agent_contracts",
+        "services.agent_draft_delivery",
+        "services.agent_schedule",
+        "services.agent_wait",
+        "services.autonomous_planner",
+        "services.autonomous_seo",
+        "services.competitor_monitor",
+        "services.page_auditor",
+        "services.seo_campaign",
+        "services.writer_provider"
+      ]
+    },
+    {
+      "path": "services/agent_contracts.py",
+      "function": "Canonical plan contracts and readiness",
+      "sha256": "646baefdf611764fdc9bc0ecfce07db1793ec9e585d0afc77c49e5603ca8a166",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "0e1f311ce41242731b2f7ee6d00cbafe1e48fc41864254cbfa5b91b059e38fa3"
+    },
+    {
+      "path": "services/agent_schedule.py",
+      "function": "Due-date and daily-limit wait checkpoints",
+      "sha256": "692e9188c55aca4b71b9891bf4086c110ae675f7695c2bcd09eeec9a5de7b161",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "services/agent_wait.py",
+      "function": "Finite Ollama busy queue",
+      "sha256": "f326f082730562ff086e39046871e1e6e9e6e21676adf3dd1c9ced2b966e705e",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "services/autonomous_planner.py",
+      "function": "Evidence-based existing-topic schedules",
+      "sha256": "fda2b41b5970e82bcd05d2ee715e2951960ef815a503f7ade24bed6f793f9e0f",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "services/autonomous_seo.py",
+      "function": "Scoped daily planning and content cycle",
+      "sha256": "7b12956eb681ed63f52bc10ed2da6403194283a07f48a3755453d5a0d31abdfb",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "direct_local_imports": [
+        "connectors.wordpress_reader",
+        "core.config",
+        "core.db",
+        "core.normalization",
+        "core.workflow_progress",
+        "services.autonomous_planner",
+        "services.content_generator",
+        "services.content_matcher",
+        "services.content_optimization",
+        "services.import_excel",
+        "services.qa_pipeline",
+        "services.seo_campaign",
+        "services.writer_provider"
+      ],
+      "previous_checkpoint_sha256": "0ee3146419c002b91e1e8b4bc248441ece672bb1111395924e56a25af8076f40"
+    },
+    {
+      "path": "services/content_optimization.py",
+      "function": "Changed-input optimization, generation and QA checkpoints",
+      "sha256": "3341699b7e428b3ce4226be1ad253db67aa0e60b5216d058216018ce155cf99a",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "65c60bfe2e71db4889f235ea6eb21c4aa2065e0ed026431b39e8e90c2855c473"
+    },
+    {
+      "path": "services/content_generator.py",
+      "function": "Existing content writer plus pure source-topic and verified-fact channel draft composer",
+      "sha256": "9d8e57590ef664693621039de46ebdf370cbff896f8fc7a489f6e88e1faea406",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P4-TRAFFIC-001",
+      "direct_local_imports": [
+        "connectors.gemini_llm",
+        "core.config",
+        "core.db",
+        "core.logging_utils",
+        "core.normalization",
+        "core.seo_rules",
+        "services.image_preserver",
+        "services.seo_campaign",
+        "services.writer_provider"
+      ],
+      "previous_checkpoint_sha256": "40382a1c08da1a93c5788cc464941259aa6333f1e13dad1e92346fa2771191af"
+    },
+    {
+      "path": "services/qa_pipeline.py",
+      "function": "Native 15 layers unchanged; added read-only persisted QA14/evaluation proof requirement",
+      "sha256": "dd25530d3ee0132dcbd0c477114251114a83504e74dd4b3d26b3e09fffd15307",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_817_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P3-AI-SEARCH-002",
+      "direct_local_imports": [
+        "core.config",
+        "core.db",
+        "core.logging_utils",
+        "core.normalization",
+        "core.schemas",
+        "core.token_budget",
+        "services.content_qa",
+        "services.independent_reviewer"
+      ]
+    },
+    {
+      "path": "services/independent_reviewer.py",
+      "function": "Verified/provenanced category facts only; unchanged default article evidence policy",
+      "sha256": "16faf6b3c8e5d0c44bdff62deeaa1150fe02bda3c32f053c7898984b3ae95a7d",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_REGRESSION",
+      "live_status": "NOT_VERIFIED_NO_LIVE_CATEGORY_WRITES",
+      "updated_by_task": "P2-CATEGORY-001",
+      "direct_local_imports": [
+        "connectors.gemini_llm",
+        "connectors.groq_llm",
+        "core.config",
+        "core.db",
+        "core.workflow_progress",
+        "services.groq_free_review"
+      ]
+    },
+    {
+      "path": "services/groq_free_review.py",
+      "function": "Complete per-part proofs, bounded backoff/quota, crash-fenced resume; protocol v4",
+      "sha256": "f4c773070af0e071ef0c0ccd96629c95c192a28bbb14909c5b0f4a48d8301300",
+      "status": "FULL_REGRESSION_PASS_587",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-QA-002"
+    },
+    {
+      "path": "services/qa_recovery.py",
+      "function": "QA-only recovery with truthful pending status and terminal/fairness guards",
+      "sha256": "58a04e7439e3b72eb00da92dbcf012253dca8cc6a2af401d6e6d9e196306f07e",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-QA-002",
+      "previous_checkpoint_sha256": "3b0a0c27c0436222e3bc56ed1ceee5ca266ee9fb2f21d67d570b5ff0d02635eb"
+    },
+    {
+      "path": "services/agent_draft_delivery.py",
+      "function": "Persist exact external-write checkpoint and job guard before draft transport",
+      "sha256": "c11cae787256c1f701e88a0e7055a2744c3cc15ea8182dc2816bf4c32a51b264",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "direct_local_imports": [
+        "core.approvals",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "services.human_wp_delivery",
+        "services.qa_pipeline",
+        "services.seo_campaign"
+      ],
+      "updated_by_task": "P1-WORKER-003",
+      "previous_checkpoint_sha256": "dcb825d14c4317c19bbc7ef120cf615de1ff6055da18e4b80f121241ecbc6aa4"
+    },
+    {
+      "path": "services/human_wp_delivery.py",
+      "function": "Existing authorized draft/autosave transport plus emergency/job ownership fence before POST",
+      "sha256": "4eb8eb5a45b83c0d8acd0a238c1f0f2e83b3366b3dc60f041f7b38a76f18fab2",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-WORKER-003",
+      "direct_local_imports": [
+        "connectors.wordpress",
+        "core.approvals",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.normalization"
+      ],
+      "previous_checkpoint_sha256": "7ffde70a17ee9836bef2a9d5388dc0f74b33f7e181ab5695a6b2a2aa8c425b56"
+    },
+    {
+      "path": "services/seo_campaign.py",
+      "function": "Pinned keywords, landing and measured campaign evidence",
+      "sha256": "256db8c5d081aa7b4d4a3f43a67221509f1f00c8187d692ac32ae3dd2a3772d8",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "services/incremental_sync.py",
+      "function": "Source-scoped daily upsert and contiguous watermarks",
+      "sha256": "b6f30d42c6d9c1604c9166de98ba237827b0abee414898872282dca9c29d6ce6",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "services/competitor_monitor.py",
+      "function": "Competitor HTTP and configured SERP evidence",
+      "sha256": "2b269921dff0d2556a383adfe1f945a4f1059708f07caa377270e73933fb61c7",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "services/page_auditor.py",
+      "function": "Existing audit unchanged; added static JSON-LD syntax/type/duplicate inspection",
+      "sha256": "7deb0b17f9ed689275183bb44994df3e615796803f1c84a2ad99531ec4cc1d9b",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_817_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P3-AI-SEARCH-002",
+      "direct_local_imports": [
+        "core.config",
+        "core.db",
+        "core.logging_utils",
+        "core.normalization"
+      ]
+    },
+    {
+      "path": "services/writer_provider.py",
+      "function": "Explicit writer selection without paid fallback",
+      "sha256": "1f469dc8b316417472fb4d3c869883d923a2fe76dac1f32af31a29d466169d0e",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "connectors/gsc.py",
+      "function": "Search Console reads and index inspection",
+      "sha256": "21eb72c05c5142cbd439480714e1b6cc50241c1c5e3582a4c89814e6f23505b8",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "connectors/ga4.py",
+      "function": "Existing GA4 organic connector plus strict pure session attribution report parser",
+      "sha256": "a997c13b609f14359bed823c62e3260fd77c2b110bce9ebbd07dc96570e69f42",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_913_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P4-TRAFFIC-001",
+      "direct_local_imports": [
+        "connectors.google_oauth",
+        "connectors.gsc",
+        "core.config",
+        "core.db",
+        "core.logging_utils",
+        "core.metric_windows",
+        "core.normalization",
+        "services.incremental_sync"
+      ]
+    },
+    {
+      "path": "connectors/google_oauth.py",
+      "function": "Desktop OAuth and encrypted token storage",
+      "sha256": "ade2d47b29c1eb2a2d13d9ce8a318feca5024b8a09b0f01283a8768c24764c53",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "connectors/wordpress.py",
+      "function": "Central taxonomy transport, hard-disabled live category writes, existing draft methods unchanged",
+      "sha256": "9925c81b8aac50c0aac4c14339c7cd219d8de43041c48874c067edeef9b4c719",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_NO_LIVE_CATEGORY_WRITES",
+      "updated_by_task": "P2-CATEGORY-001",
+      "direct_local_imports": [
+        "core.approvals",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.logging_utils",
+        "core.normalization"
+      ],
+      "previous_checkpoint_sha256": "19484540c0b337fd923b511b1e13fcc23000fdb5b679c77cfd3c0703418cca40"
+    },
+    {
+      "path": "connectors/serpapi.py",
+      "function": "Existing capped connector with safe AIO presence/completeness/device/source metadata and citation normalization",
+      "sha256": "193c717af2e269be7229cedee27c149e838bf13ee746cc05b14f4af3becc0991",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_817_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P3-AI-SEARCH-002",
+      "direct_local_imports": [
+        "core.config",
+        "core.db"
+      ]
+    },
+    {
+      "path": "pages/01_SEO_Agent.py",
+      "function": "Goal, proposal, plan and approval UI",
+      "sha256": "156277a3e840357c7a8447de5bde17cdfacd34da52c9244a0a7e03d35319d283",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "fad5a11e7bcc8ffdd2595d06118702fab7c67554af727e972ab1ae39987a92cb"
+    },
+    {
+      "path": "pages/00_Automation_Center.py",
+      "function": "Worker health and explicit Pause/Resume/Safe/Emergency controls; reconciliation warning",
+      "sha256": "b98ff07be781e15f5d8370004c678af0ae05f07b41508c9e4d0aefccead99c00",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-WORKER-003",
+      "direct_local_imports": [
+        "core.approvals",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.orchestrator",
+        "core.scheduler",
+        "core.token_budget",
+        "services.agent_draft_delivery",
+        "services.groq_free_review",
+        "services.human_wp_delivery",
+        "services.writer_provider",
+        "ui.components",
+        "ui.sidebar",
+        "ui.surfaces",
+        "ui.theme",
+        "ui.workflow_monitor",
+        "ui.workflow_visuals"
+      ],
+      "previous_checkpoint_sha256": "e10e4063360691417532f61e4068809b2a868443963504a82ce9d36f26a7af40"
+    },
+    {
+      "path": "ui/sidebar.py",
+      "function": "One navigation link to category growth center",
+      "sha256": "b4a1805efc4757bc8c2c3f2e81379a671c2f1d24a02b07ac15b96d8c383fd1ba",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_NO_LIVE_CATEGORY_WRITES",
+      "direct_local_imports": [
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "services.incremental_sync",
+        "ui.theme"
+      ],
+      "updated_by_task": "P2-CATEGORY-001",
+      "previous_checkpoint_sha256": "49b09a60c85e94e68abb18dd86448e3339522dfa27f4cd1ac15a677fa647cc77"
+    },
+    {
+      "path": "Dockerfile",
+      "function": "Production image recipe with fail-closed legacy absence checks",
+      "sha256": "5a434a3d5457600243e2515d3d0d18defc90f608432503d82955bb429e1497b3",
+      "status": "STATIC_TESTED_IMAGE_NOT_VERIFIED",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "updated_by_task": "P1-SAFE-WP-001"
+    },
+    {
+      "path": ".dockerignore",
+      "function": "Build exclusions including both legacy CMS entry paths",
+      "sha256": "0a32932f910053d455e6c4a05f56c06e2c1765acfd793bd4e83d3900a4bbe50b",
+      "status": "STATIC_TESTED_CONTEXT_NOT_BUILT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "updated_by_task": "P1-SAFE-WP-001"
+    },
+    {
+      "path": "docker-compose.cloud.yml",
+      "function": "Undeployed shared-SQLite web and worker template",
+      "sha256": "cd5fec577f017912f280cfa4c19ad41d880ef14d5d02deaf38cd784860ce953a",
+      "status": "MATCHES_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK"
+    },
+    {
+      "path": "scripts/run_tests.py",
+      "function": "Finite full regression runner",
+      "sha256": "deb0411be24b1cc744b6bdefdb0089f0bf84068656d56307d11e09fba903a81f",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "d749953bb0c6da825980ece2068fdc5c2f7a11adc080f26b7d50dd8e24831a62"
+    },
+    {
+      "path": "scripts/recovery_verify.py",
+      "function": "Isolated offline test wrapper",
+      "sha256": "df51829af169741a09de624f8179dd1a8f05714af0995bdb1d53153e99eac8dc",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "b42175d0253ae6716bcb84cfd1a2cc2dbc759a83e13ed9a147fd72792d2b279c"
+    },
+    {
+      "path": "kiem_tra_tool.bat",
+      "function": "Clickable quick or full mock tests",
+      "sha256": "e402b49ce51e1cb356733c0caabbda624b1545e9535ac28bab4013a13f547d5d",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "previous_checkpoint_sha256": "026a7308e6cc39d694972a6fa583480fbe055c3fc338e9143e5036c7454f2c45"
+    },
+    {
+      "path": "scripts/update_post_4529_perfect.py",
+      "function": "Disabled compatibility stub; main always exits; no imports, HTTP, DB or scheduler work",
+      "sha256": "d15af9416be8b35ab69e8240acd4330674f6a69679470efcc3c3fa6e58bc36b5",
+      "status": "DISABLED_GUARD_TESTED_NO_DIRECT_WRITE",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "execution_policy": "DISABLED_USE_PROTECTED_DRAFT_WORKFLOW",
+      "updated_by_task": "P1-SAFE-WP-001"
+    },
+    {
+      "path": "scripts/regenerate_draft_63.py",
+      "function": "Disabled compatibility stub; main always exits; no imports, HTTP, DB or scheduler work",
+      "sha256": "d15af9416be8b35ab69e8240acd4330674f6a69679470efcc3c3fa6e58bc36b5",
+      "status": "DISABLED_GUARD_TESTED_NO_DIRECT_WRITE",
+      "live_status": "NOT_VERIFIED_THIS_TASK",
+      "execution_policy": "DISABLED_USE_PROTECTED_DRAFT_WORKFLOW",
+      "updated_by_task": "P1-SAFE-WP-001"
+    },
+    {
+      "path": "tests/test_49_wp_legacy_isolation.py",
+      "function": "AST refusal tests, Docker exclusion/absence guard and packaging safety",
+      "sha256": "bed4cc1e056e68d22d7e10c31423852e43f983047f2e72225043469efaecdc3b",
+      "status": "TARGETED_TESTS_PASS_9",
+      "live_status": "NO_LIVE_OPERATIONS",
+      "updated_by_task": "P1-SAFE-WP-001"
+    },
+    {
+      "path": "connectors/groq_llm.py",
+      "function": "Groq review transport with sanitized incomplete/refusal/invalid-response classification",
+      "sha256": "3091647fe24b049370bf856acc4d341953939e7ed2b34e9f5c0321bdebc0b6e3",
+      "status": "FULL_REGRESSION_PASS_587",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-QA-002"
+    },
+    {
+      "path": "tests/test_28_groq_reviewer.py",
+      "function": "Provider isolation and valid synthetic FAIL quote fixture",
+      "sha256": "b91b32b160d6cc88e6ae006579ac1c610767af39687e2471e4a2de6d5108e417",
+      "status": "FULL_REGRESSION_PASS_587",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-QA-002"
+    },
+    {
+      "path": "tests/test_50_qa14_recovery.py",
+      "function": "33 mock completeness, cache, quota, crash, independence and WordPress gate cases",
+      "sha256": "afb1d932934c0b3d00f3b2a25b6785b10390f377b2f755df393ccb0bf285f15e",
+      "status": "FULL_REGRESSION_PASS_587",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-QA-002"
+    },
+    {
+      "path": "tests/test_19_recovery_safety.py",
+      "function": "Safety regression; scheduler fixture includes explicit saved RUNNING intent",
+      "sha256": "fe6ac61bd63230f121423ba856339101a3df66be1fe6c026fdce60e3fecaa48a",
+      "status": "VERIFIED_FINAL_MODULE_BASELINE_624",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-WORKER-003",
+      "direct_local_imports": [
+        "connectors.ga4",
+        "connectors.gsc",
+        "connectors.wordpress",
+        "core.approvals",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.normalization",
+        "core.orchestrator",
+        "core.scheduler",
+        "scripts",
+        "services.page_auditor",
+        "services.qa_pipeline"
+      ]
+    },
+    {
+      "path": "tests/test_27_partial_sync_dependencies.py",
+      "function": "Source dependency/scheduler tests with explicit startup intent",
+      "sha256": "4cd6d5fbbd628f13961b08c3239b335a29b23667e52c031e10d3e21461e0a18d",
+      "status": "VERIFIED_FINAL_MODULE_BASELINE_624",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-WORKER-003",
+      "direct_local_imports": [
+        "connectors.ga4",
+        "connectors.gsc",
+        "core.automation_runtime",
+        "core.db",
+        "core.scheduler"
+      ]
+    },
+    {
+      "path": "tests/test_51_worker_reliability.py",
+      "function": "37 isolated heartbeat, contention, recovery, controls, receipt and UI cases",
+      "sha256": "5c0b6c34505fdaad2dc348bc1474415e94b8fd22938f472726652ff929721fb4",
+      "status": "VERIFIED_FINAL_MODULE_BASELINE_624",
+      "live_status": "NOT_VERIFIED_MOCK_ONLY",
+      "updated_by_task": "P1-WORKER-003",
+      "direct_local_imports": [
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "scripts.automation_worker",
+        "services.agent_draft_delivery",
+        "services.human_wp_delivery"
+      ]
+    },
+    {
+      "path": "connectors/woocommerce_categories.py",
+      "function": "Verified product_cat REST mapping/schema/capability and mock conditional taxonomy adapter",
+      "sha256": "f190ff32b10d8dbcde12543ae315c50676dbf36d5a71057fc2aa7e239e7d901e",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_REGRESSION",
+      "live_status": "NOT_VERIFIED_NO_LIVE_CATEGORY_WRITES",
+      "updated_by_task": "P2-CATEGORY-001",
+      "direct_local_imports": [
+        "connectors.wordpress",
+        "core.db"
+      ]
+    },
+    {
+      "path": "services/category_seo.py",
+      "function": "Two-category local audit/proposals/full QA/field consent/mock deployment/rollback",
+      "sha256": "28270e08c52c03a9fb346aa1340eab6d1913edc0824cdac503977ae22b644c38",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_REGRESSION",
+      "live_status": "NOT_VERIFIED_NO_LIVE_CATEGORY_WRITES",
+      "updated_by_task": "P2-CATEGORY-001",
+      "direct_local_imports": [
+        "connectors.woocommerce_categories",
+        "core.automation_runtime",
+        "core.db",
+        "services.incremental_sync",
+        "services.independent_reviewer",
+        "services.page_auditor",
+        "services.qa_pipeline"
+      ]
+    },
+    {
+      "path": "pages/13_SEO_Growth_Center.py",
+      "function": "Category/Keyword/AIO/Distribution/Growth Measurement integrated Streamlit page",
+      "sha256": "b3d2e07551a598d265574511494bf51ee48a1d60a82c5b52ae1a1215f34d2adf",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_ACTION",
+      "updated_by_task": "P5-GROWTH-001",
+      "direct_local_imports": [
+        "connectors.woocommerce_categories",
+        "core.db",
+        "services.category_seo",
+        "ui.ai_search",
+        "ui.distribution",
+        "ui.growth_measurement",
+        "ui.keyword_growth",
+        "ui.sidebar",
+        "ui.theme"
+      ],
+      "previous_checkpoint_sha256": "b632b38e56184c9581dd7be724692144ef46a7c6c95bef0b56a4d164792f04cb"
+    },
+    {
+      "path": "tests/test_52_category_growth.py",
+      "function": "Existing category and Growth Center tests; combined 36 tabs",
+      "sha256": "97b2367fed51a5e35eee97cdfa1a45aa71e57c52487d32358b5bde941ca8477e",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_962_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_ACTION",
+      "updated_by_task": "P5-GROWTH-001",
+      "direct_local_imports": [
+        "connectors.woocommerce_categories",
+        "connectors.wordpress",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "core.schemas",
+        "services.category_seo",
+        "services.independent_reviewer",
+        "services.qa_pipeline",
+        "tests.test_41_groq_free_review"
+      ]
+    },
+    {
+      "path": "services/content_matcher.py",
+      "function": "Existing entity matcher plus normalization/intent and evidenced-title/pillar matching",
+      "sha256": "7725a2796076c860de604c9e155edc839ba4925cd10dd5c3c6107f1925fe9d4a",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_755_PASS",
+      "live_status": "NOT_VERIFIED_NO_EXECUTION_OR_CMS_WRITE",
+      "updated_by_task": "P3-KEYWORD-001",
+      "direct_local_imports": [
+        "core.db",
+        "core.logging_utils",
+        "core.normalization"
+      ]
+    },
+    {
+      "path": "services/opportunity_scorer.py",
+      "function": "Existing scorer extended with 10 source-bound components and UNKNOWN coverage",
+      "sha256": "6bd81f0af42923076a52c7faa2153dc586eaa814db54881aa2b98d82fb4d353d",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_755_PASS",
+      "live_status": "NOT_VERIFIED_NO_EXECUTION_OR_CMS_WRITE",
+      "updated_by_task": "P3-KEYWORD-001",
+      "direct_local_imports": [
+        "connectors.gsc",
+        "core.db",
+        "core.logging_utils",
+        "core.schemas",
+        "services.incremental_sync"
+      ]
+    },
+    {
+      "path": "services/task_planner.py",
+      "function": "Existing task planner plus pure 7/14/30-day local distribution calendar",
+      "sha256": "004245d4f5ac811a0e91efb199bf962ec32bcc8162499a2dd29f4b6b910d86ca",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P4-TRAFFIC-001",
+      "direct_local_imports": [
+        "connectors.woocommerce_categories",
+        "core.config",
+        "core.db",
+        "core.logging_utils"
+      ],
+      "previous_checkpoint_sha256": "9698a089c9ebb0e096a379ff9d926ebccd048c1f2c7aa929055b7e1d85209e32"
+    },
+    {
+      "path": "services/internal_links.py",
+      "function": "Pure proposal extension for four category link directions; fresh cached endpoint validation",
+      "sha256": "88d545dfd3581419da50457f0febba67ee62d4c64492e12ccf3f890b0b891459",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_755_PASS",
+      "live_status": "NOT_VERIFIED_NO_EXECUTION_OR_CMS_WRITE",
+      "updated_by_task": "P3-KEYWORD-001",
+      "direct_local_imports": [
+        "connectors.woocommerce_categories",
+        "core.db",
+        "core.logging_utils",
+        "core.normalization"
+      ]
+    },
+    {
+      "path": "services/keyword_intelligence.py",
+      "function": "Five-scope cached evidence orchestration and idempotent planning-only snapshots/consent",
+      "sha256": "52c57393bf1eddd6bd29610af283aa52cb008f4524e2ed936f8b9927366b99fd",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_755_PASS",
+      "live_status": "NOT_VERIFIED_NO_EXECUTION_OR_CMS_WRITE",
+      "updated_by_task": "P3-KEYWORD-001",
+      "direct_local_imports": [
+        "connectors.ga4",
+        "connectors.gsc",
+        "connectors.woocommerce_categories",
+        "core.config",
+        "core.db",
+        "core.normalization",
+        "services.content_matcher",
+        "services.incremental_sync",
+        "services.internal_links",
+        "services.opportunity_scorer",
+        "services.task_planner"
+      ]
+    },
+    {
+      "path": "ui/keyword_growth.py",
+      "function": "Five read-only intelligence/planning tabs in existing Growth Center",
+      "sha256": "3f6f31c91daded5156a439446986cdd38c928f1f7ffad09920270673ffccb3aa",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_755_PASS",
+      "live_status": "NOT_VERIFIED_NO_EXECUTION_OR_CMS_WRITE",
+      "updated_by_task": "P3-KEYWORD-001",
+      "direct_local_imports": [
+        "services.keyword_intelligence"
+      ]
+    },
+    {
+      "path": "tests/test_53_keyword_intelligence.py",
+      "function": "62 offline keyword/scoring/cluster/gap/link/roadmap/migration/UI cases",
+      "sha256": "b3cbcfd7a47d94ca05f9c15a760f070c93d1b2c84f907c744d9d8a1fb3f71276",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_755_PASS",
+      "live_status": "NOT_VERIFIED_NO_EXECUTION_OR_CMS_WRITE",
+      "updated_by_task": "P3-KEYWORD-001",
+      "direct_local_imports": [
+        "connectors.woocommerce_categories",
+        "core.config",
+        "core.db",
+        "services.content_matcher",
+        "services.incremental_sync",
+        "services.internal_links",
+        "services.keyword_intelligence"
+      ]
+    },
+    {
+      "path": "services/ai_search.py",
+      "function": "Five-category cached AIO/citation gaps, local priority/proposals/QA/consent and P2 draft-only handoff",
+      "sha256": "8a0044dc304a10026fcabfb0653d88ba839351e906b2b8d20180dfe37cc08335",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_817_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P3-AI-SEARCH-002",
+      "direct_local_imports": [
+        "connectors.serpapi",
+        "connectors.woocommerce_categories",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "services.category_seo",
+        "services.content_generator",
+        "services.content_matcher",
+        "services.keyword_intelligence",
+        "services.page_auditor",
+        "services.qa_pipeline"
+      ]
+    },
+    {
+      "path": "ui/ai_search.py",
+      "function": "Seven AI Search/evidence/proposal/approval tabs; no public-write controls",
+      "sha256": "f858807cbf6aebe46bc3e3f637819e57457a9f5b247e8a6a1f4314f8e8d91940",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_817_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P3-AI-SEARCH-002",
+      "direct_local_imports": [
+        "services.ai_search",
+        "services.keyword_intelligence"
+      ]
+    },
+    {
+      "path": "pages/08_WordPress_Drafts.py",
+      "function": "Read-only typed AI local approval queue, isolated from article WP send controls",
+      "sha256": "0ae81daaa2eb3bc1b11dba23db8f05c88b2cadd6a9b9b10a4671eac5245781c5",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P3-AI-SEARCH-002",
+      "direct_local_imports": [
+        "connectors.wordpress",
+        "core.approvals",
+        "core.db",
+        "services.ai_search",
+        "services.content_qa",
+        "ui.components",
+        "ui.sidebar",
+        "ui.surfaces",
+        "ui.theme"
+      ],
+      "previous_checkpoint_sha256": "6191617ff50a08ed364f8285e7192d5469a80f467825a82daa2b551a853dfa0d"
+    },
+    {
+      "path": "tests/test_54_ai_search_growth.py",
+      "function": "62 offline AIO/source/facts/schema/QA/approval/handoff/migration/UI cases",
+      "sha256": "297cc754ebd7ee32f2854c5c415862b9d221ce84a86743b7abbb56c14efb8137",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_817_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P3-AI-SEARCH-002",
+      "direct_local_imports": [
+        "connectors.serpapi",
+        "connectors.woocommerce_categories",
+        "core.config",
+        "core.db",
+        "services.ai_search",
+        "services.content_generator",
+        "services.independent_reviewer",
+        "services.keyword_intelligence",
+        "services.page_auditor",
+        "services.qa_pipeline",
+        "tests.test_41_groq_free_review",
+        "tests.test_52_category_growth",
+        "tests.test_53_keyword_intelligence"
+      ]
+    },
+    {
+      "path": "connectors/distribution.py",
+      "function": "Official channel blueprints, encrypted MOCK capability registry; no live adapters",
+      "sha256": "198f8c49658a8519d217363190761ee19e7a49c31a3e83d4d864fed559309e8b",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_913_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P4-TRAFFIC-001",
+      "direct_local_imports": [
+        "connectors.google_oauth",
+        "connectors.woocommerce_categories",
+        "core.config",
+        "core.db",
+        "services.keyword_intelligence"
+      ]
+    },
+    {
+      "path": "services/distribution.py",
+      "function": "Scoped draft campaigns, QA/approval, mock-only leases/receipts and cached attribution",
+      "sha256": "0675474f31ea8a3e9e914b82414e9fcf800de57a3228ab7aae1316c200f238d6",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_913_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P4-TRAFFIC-001",
+      "direct_local_imports": [
+        "connectors.distribution",
+        "connectors.ga4",
+        "connectors.woocommerce_categories",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "services.content_generator",
+        "services.content_matcher",
+        "services.keyword_intelligence",
+        "services.qa_pipeline",
+        "services.task_planner"
+      ]
+    },
+    {
+      "path": "ui/distribution.py",
+      "function": "Eight distribution tabs embedded in Growth Center; local actions, no public send",
+      "sha256": "e3f18d4bd3909339770cd4a592353b2116f9a25a7da54da072e79c59c6b9cbcb",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_913_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P4-TRAFFIC-001",
+      "direct_local_imports": [
+        "connectors.distribution",
+        "connectors.woocommerce_categories",
+        "core.config",
+        "services.distribution",
+        "services.keyword_intelligence"
+      ]
+    },
+    {
+      "path": "tests/test_55_distribution.py",
+      "function": "96 offline distribution/facts/QA/approval/receipt/attribution/migration/UI tests",
+      "sha256": "ab58717b351e856eccf86fde8bc9a85da00116427e8417d83798f3c6bb5b982c",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_913_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_WRITE",
+      "updated_by_task": "P4-TRAFFIC-001",
+      "direct_local_imports": [
+        "connectors.distribution",
+        "connectors.ga4",
+        "connectors.woocommerce_categories",
+        "core.automation_runtime",
+        "core.config",
+        "core.db",
+        "services.distribution",
+        "services.independent_reviewer",
+        "services.keyword_intelligence",
+        "services.qa_pipeline",
+        "tests.test_41_groq_free_review",
+        "tests.test_52_category_growth",
+        "tests.test_53_keyword_intelligence"
+      ]
+    },
+    {
+      "path": "services/growth_measurement.py",
+      "function": "Immutable scoped baselines, descriptive comparisons, pending replans and receipt-gated mock experiments",
+      "sha256": "97bb8b6e9c304287199ff0edcd8e3508393f7920e7f8247c94abc9a8d6aa0a85",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_962_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_ACTION",
+      "updated_by_task": "P5-GROWTH-001",
+      "direct_local_imports": [
+        "connectors.distribution",
+        "connectors.gsc",
+        "connectors.woocommerce_categories",
+        "core.config",
+        "core.db",
+        "services.ai_search",
+        "services.category_seo",
+        "services.content_matcher",
+        "services.distribution",
+        "services.incremental_sync",
+        "services.keyword_intelligence"
+      ]
+    },
+    {
+      "path": "ui/growth_measurement.py",
+      "function": "Eight local measurement/experiment tabs, no public execution",
+      "sha256": "9e8d3a1fd92f6168712e303fba5609ca1ccdac594a6073bc41739b753d7e27e6",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_962_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_ACTION",
+      "updated_by_task": "P5-GROWTH-001",
+      "direct_local_imports": [
+        "services.growth_measurement"
+      ]
+    },
+    {
+      "path": "tests/test_56_growth_measurement.py",
+      "function": "49 offline baseline/trend/experiment/receipt/approval/migration/UI tests",
+      "sha256": "fbb84b175bd9f3be5feeb62f5fda7b05e5cb1acb7db1a16cf7973fc5d6ee1660",
+      "status": "VERIFIED_LOCAL_MOCK_FULL_962_PASS",
+      "live_status": "NOT_VERIFIED_NO_PUBLIC_ACTION",
+      "updated_by_task": "P5-GROWTH-001",
+      "direct_local_imports": [
+        "connectors.woocommerce_categories",
+        "core.db",
+        "services.ai_search",
+        "services.distribution",
+        "services.growth_measurement",
+        "tests.test_53_keyword_intelligence",
+        "tests.test_55_distribution"
+      ]
+    },
+    {
+      "path": "core/schema_only_migration.py",
+      "function": "Pinned HANDLE to memory-only SQLite copy migration, strong local grants, unconditional production BLOCKED",
+      "sha256": "099ffa48f47675b7663f76a75aa4be4803c55a34d765d8728c2aa726b9d63dc5",
+      "status": "VERIFIED_LOCAL_COPY_ONLY_PRODUCTION_BLOCKED",
+      "live_status": "PRODUCTION_BLOCKED_NO_GO",
+      "direct_local_imports": [
+        "core.models",
+        "core.sqlite_file_identity"
+      ],
+      "updated_by_task": "P7-DB-006",
+      "review_evidence": "logs/p7_db_005_results.json"
+    },
+    {
+      "path": "tests/test_57_schema_only_executor.py",
+      "function": "32 strengthened copy identity/schema/approval/rollback tests",
+      "sha256": "9716e733a010a0460c19bdc3f8df33f01a6993643ab251ca2fde5cf13813202e",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "PRODUCTION_BLOCKED_NO_GO",
+      "direct_local_imports": [
+        "core.db",
+        "core.models",
+        "core.schema_only_migration"
+      ],
+      "updated_by_task": "P7-DB-006",
+      "review_evidence": "logs/p7_db_005_results.json",
+      "previous_checkpoint_sha256": "6fd55974dec5c426d647b804ef97abdab564112d079c48bbbbd27a516adae8ac"
+    },
+    {
+      "path": "core/sqlite_file_identity.py",
+      "function": "Windows local NTFS lifetime handles/ancestor pins, same-handle guarded IO, unsupported fail-closed",
+      "sha256": "96b8b2aa65a6afb19eeb090b5990f8c007d40139119535ed4a2fa606c5e8e081",
+      "status": "VERIFIED_LOCAL_COPY_ONLY_PRODUCTION_BLOCKED",
+      "live_status": "PRODUCTION_BLOCKED_NO_GO",
+      "updated_by_task": "P7-DB-006",
+      "direct_local_imports": [],
+      "review_evidence": "logs/p7_db_005_results.json"
+    },
+    {
+      "path": "tests/test_58_identity_race_fixes.py",
+      "function": "38 identity race, native concurrency, junction, failure/quarantine and gate tests",
+      "sha256": "0a3a0c4ad30218c77b18dfd33437f7ba497461462182060a377921684e2d6cb7",
+      "status": "VERIFIED_LOCAL_COPY_ONLY_PRODUCTION_BLOCKED",
+      "live_status": "PRODUCTION_BLOCKED_NO_GO",
+      "updated_by_task": "P7-DB-006",
+      "direct_local_imports": [
+        "core.schema_only_migration",
+        "core.sqlite_file_identity",
+        "tests.test_57_schema_only_executor"
+      ],
+      "review_evidence": "logs/p7_db_005_results.json"
+    },
+    {
+      "path": "tests/test_59_crash_safe_generations.py",
+      "function": "Private-copy migration generation crash/failure and identity tests",
+      "sha256": "46964ef1698bc54e3e476fe1eb375fd341fabfa76bc459e6d457e6918914d814",
+      "status": "VERIFIED_LOCAL_COPY_ONLY_PRODUCTION_BLOCKED",
+      "updated_by_task": "P7-DB-006"
+    },
+    {
+      "path": "tests/test_60_hardlink_cutover_decision.py",
+      "function": "Synthetic N1 byte-exposure and Windows cutover architecture experiments",
+      "sha256": "5c2309fb4d0e072a0061dfaf4ecdc1ff99e5858277620e89cb6f769be4cd46b5",
+      "status": "TESTED_LOCAL_FIXTURES_ONLY_N1_REPRODUCED_OPEN",
+      "updated_by_task": "P7-DB-007",
+      "runtime_status": "NO_RUNTIME_INTEGRATION"
+    },
+    {
+      "path": "tests/offline_windows_fixture.py",
+      "function": "Test-only final offline Windows ACL and SQLite rehearsal",
+      "sha256": "fc61a1d68a43308cd22f7d294b8835b64249619ce553ed6932c65dd7afefbdbc",
+      "status": "TESTED_FIXTURE_ONLY_NO_RUNTIME_INTEGRATION",
+      "updated_by_task": "FINAL-TASK-1"
+    },
+    {
+      "path": "tests/test_61_final_offline_readiness.py",
+      "function": "Test-only final offline Windows ACL and SQLite rehearsal",
+      "sha256": "6b1829938237fdb723a9444d15b8f37315d68e563b417a033c57b4e5e1f20ae5",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "updated_by_task": "FINAL-TASK-1",
+      "previous_checkpoint_sha256": "e8b6a0e5f123908d0e3bb90170b90fd3f4bd9cc68ea2049540e475ea45ab9a9a"
+    },
+    {
+      "path": "logs/final_task2_prepare_cache.py",
+      "function": "Final cached SEO acceptance-only tooling; never production launcher",
+      "sha256": "39da843bc4fbd1b63f47e17b795b25df9416410df413f594f7b7daf7722fe292",
+      "status": "VERIFIED_CACHE_COPY_ONLY",
+      "updated_by_task": "FINAL-TASK-2",
+      "runtime_integration": false
+    },
+    {
+      "path": "logs/final_task2_local_acceptance.py",
+      "function": "Final cached SEO acceptance-only tooling; never production launcher",
+      "sha256": "a90bdc36b9b7716f2bf65d6c8d29d065ac5dfa243a27a815109965d30e23cc09",
+      "status": "VERIFIED_CACHE_COPY_ONLY",
+      "updated_by_task": "FINAL-TASK-2",
+      "runtime_integration": false
+    },
+    {
+      "path": "logs/live_ro_acceptance.py",
+      "function": "Isolated LIVE read-only acceptance tooling; explicit user grant required",
+      "sha256": "dd572a0710c04bea93fde8533453aded6701709aa15a860bb9df19f16e7feaea",
+      "status": "PREAPPROVAL_TESTED_PENDING_OPERATOR",
+      "runtime_integration": false
+    },
+    {
+      "path": "logs/test_live_ro_preapproval.py",
+      "function": "Isolated LIVE read-only acceptance tooling; explicit user grant required",
+      "sha256": "e91128d8a54456f029ffb4e6caf1924357c140b9a3ab4c7ae4dae14d62b751cf",
+      "status": "PREAPPROVAL_TESTED_PENDING_OPERATOR",
+      "runtime_integration": false
+    },
+    {
+      "path": "tests/test_62_offline_test_runner.py",
+      "function": "Offline test launcher / regression controls",
+      "runtime_integration": false,
+      "sha256": "836f85951ded628e59d5171399d8e161709abd6a2e75c3955bc6842537c54c57",
+      "status": "UNIT_VALIDATED_INTEGRATION_PENDING"
+    },
+    {
+      "path": "services/manual_export.py",
+      "sha256": "56bc7db2f35473c938fdc61756ac10114ff50b567d3256eeb5f38bfd5403d48c",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "services/draft_review.py",
+      "sha256": "eacfe5e5fabb7b56f2203d0f7f29410f171fc74c2b66f3be877f77fc61204d97",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "services/operation_status.py",
+      "sha256": "5c09ffcc8b1eb25001d386f0b71ac00cfd6c85381808ae4acf5d05f8e8b999e2",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "ui/manual_review.py",
+      "sha256": "e0727b6d1f63a6af5875c5e0acd9f3bc50d443a65cca84207faebd1781153790",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "scripts/check_operations.py",
+      "sha256": "5381ec6a930baa23617ec9d97822260b3e1e6e12295e7c2cbd6df62a67af711f",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "scripts/run_app.py",
+      "sha256": "2ee613156d16b9dc0c955aa6c9332f7f9ca58432ea650bedaf6c232b5a7e3f5b",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "scripts/offline_guard.py",
+      "sha256": "68f46f7795e4a82c2c908b34abc20ff78df8633178319bbbf1204d5464e94214",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "tests/test_63_manual_operations.py",
+      "sha256": "c625d5b6fd0b1d47a2482cad945d68af6a5d231ad2cda1755531df33ada37505",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    },
+    {
+      "path": "tests/test_64_operation_preflight.py",
+      "sha256": "224fd64b12cdf84bcd1d94d6905cec7b371f6a682d26da506cfaf2bb15fef1cf",
+      "status": "MATCHES_MANUAL_OPERATIONS_CHECKPOINT",
+      "live_status": "LOCAL_MOCK_OR_READ_ONLY_UI_VALIDATED"
+    }
+  ],
+  "current_task_checkpoint": {
+    "task_id": "LOCAL-MANUAL-OPERATIONS-20261123",
+    "status": "COMPLETE_LOCAL_MANUAL_EXPORT",
+    "source_manifest": "logs/operations_20261123/source_final.json",
+    "acceptance_report": "docs/OPERATIONS_ACCEPTANCE_2026-11-23.md",
+    "active_database": "D:\\htd-seo-ai-command-center\\data\\htd_seo.db",
+    "source_archive": {
+      "path": "exports/htd-seo-local-manual-20261123-source.zip",
+      "sha256": "90bfd58fb7666f855b43dab8b736cab78fb5f33d7587eef3d861223cdd605569",
+      "files": 224,
+      "contains_business_data": false,
+      "contains_credentials": false,
+      "current_credentials_scanned_locally": true
+    }
+  },
+  "acceptance_inventory": {
+    "status": "VERIFIED_LOCAL_ONLY",
+    "matrix": "docs/P6_PRODUCTION_READINESS_MATRIX.md",
+    "production_schema": "16_REQUIRED_TABLES_MISSING",
+    "live": "NOT_VERIFIED_NOT_AUTHORIZED"
+  },
+  "database_rehearsal": {
+    "production_user_version": 0,
+    "required_tables": 61,
+    "production_missing": [
+      "ai_search_observations",
+      "ai_search_proposals",
+      "category_approvals",
+      "category_deployments",
+      "category_proposals",
+      "category_snapshots",
+      "distribution_attribution_snapshots",
+      "distribution_campaigns",
+      "distribution_channels",
+      "distribution_items",
+      "distribution_receipts",
+      "growth_baselines",
+      "growth_comparisons",
+      "growth_experiments",
+      "keyword_editorial_roadmaps",
+      "keyword_intelligence_runs"
+    ],
+    "copy_missing": [],
+    "schema_idempotency": true,
+    "strict_byte_noop_idempotency": false,
+    "backup_sha256": "08e7f9355a441d4bfd792a2ef2738add23b9fb0b3dcbb9187b22d7536655a90b",
+    "source_unchanged": true,
+    "report": "docs/P7_DB_MIGRATION_REPORT.md"
+  },
+  "cutover_preflight": {
+    "status": "BLOCKED",
+    "report": "docs/P7_DB_002_PREFLIGHT_REPORT.md",
+    "approval_template": "docs/P7_DB_002_APPROVAL_REQUEST.json",
+    "schema_only_spec_sha256": "e13b9f0350537075031b5c1cd38ce2e709729385d4d37506738b5b18f1d3a171",
+    "executor_status": "NOT_IMPLEMENTED_SEPARATE_TASK_REQUIRED",
+    "production_backup_created": false
+  },
+  "schema_only_executor": {
+    "path": "core/schema_only_migration.py",
+    "version": "P7-DB-006-IMMUTABLE-GENERATION-V1",
+    "sha256": "099ffa48f47675b7663f76a75aa4be4803c55a34d765d8728c2aa726b9d63dc5",
+    "native_identity_path": "core/sqlite_file_identity.py",
+    "native_sha256": "96b8b2aa65a6afb19eeb090b5990f8c007d40139119535ed4a2fa606c5e8e081",
+    "mode": "COPY_ONLY_IMMUTABLE_GENERATION_NO_REPLACEMENT",
+    "production_supported": false,
+    "review_status": "FINAL_NO_GO_N1_OPEN",
+    "overall_status": "BLOCKED",
+    "remaining_risk": "Global alias/namespace HIGH OPEN; Windows power-loss unverified; production commit/rollback unavailable",
+    "overall_safety_acceptance": "BLOCKED",
+    "production_architecture_decision": "C_RUNBOOK_FINALIZED_OPERATIONAL_ISOLATION_NOT_ACCEPTED",
+    "high_n1_status": "OPEN_CONFIRMED_P7_DB007_ACTUAL_ALIAS_BYTES",
+    "runtime_unchanged_since": "P7-DB-006"
+  },
+  "final_seo_readiness": {
+    "task_id": "LOCAL-MANUAL-OPERATIONS-20261123",
+    "local_app": "READY_MANUAL_EXPORT",
+    "external_api_acceptance": "NOT_VERIFIED",
+    "public_writes": "DISABLED",
+    "legacy_cutover_isolation": "NOT_REMEDIATED"
+  },
+  "final_seo_readiness_history": [
+    {
+      "module_matrix": {
+        "GSC": {
+          "status": "NOT_VERIFIED",
+          "live": "LIVE_NOT_VERIFIED",
+          "reason": "Configuration and historical cache only; no token/property/API verification now"
+        },
+        "GA4": {
+          "status": "NOT_VERIFIED",
+          "live": "LIVE_NOT_VERIFIED",
+          "reason": "No fresh permissions/report verification; cached organic landing only"
+        },
+        "WordPress_WooCommerce": {
+          "status": "NOT_VERIFIED",
+          "live": "LIVE_NOT_VERIFIED",
+          "reason": "Credential presence only; no users/me or taxonomy GET"
+        },
+        "Category_SEO": {
+          "status": "BLOCKED",
+          "reason": "No VERIFIED taxonomy snapshot/Term ID; Android exact crawl absent"
+        },
+        "Keyword_Intelligence": {
+          "status": "READY_LOCAL_ONLY",
+          "reason": "Actual cached GSC/facts/inventory engine run for both URLs on verified DB copy"
+        },
+        "AI_Search": {
+          "status": "READY_LOCAL_ONLY",
+          "reason": "Actual stored SERP ingest/analysis and local proposals; observations stale, AI Mode NOT_SUPPORTED"
+        },
+        "Competitor_Monitor": {
+          "status": "NOT_VERIFIED",
+          "live": "LIVE_NOT_VERIFIED",
+          "reason": "Stored history only, no fresh HTTP/SERP/quota verification"
+        },
+        "QA14": {
+          "status": "BLOCKED",
+          "reason": "Real proposal proof absent; acceptance session intentionally strips keys; no paid/free LLM calls"
+        },
+        "Growth_Analytics": {
+          "status": "READY_LOCAL_ONLY",
+          "reason": "Actual cache GSC baseline and separate organic GA4 landing totals; P4 attribution missing"
+        },
+        "Traffic_Distribution": {
+          "status": "BLOCKED",
+          "reason": "No verified LIVE publisher/account proof; no Social sends"
+        }
+      },
+      "ready_read_only": [],
+      "go_local": "CACHE_COPY_HARNESS_ONLY",
+      "go_live_read_only": "NOT_GRANTED",
+      "production_write": "NO_GO",
+      "runtime_unchanged": true
+    }
+  ]
+}

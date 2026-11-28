@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  htd-seo-command-center:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: htd_seo_ai_command_center
+    ports:
+      - "127.0.0.1:8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./exports:/app/exports
+      - ./secrets:/app/secrets
+      - ./sample_data:/app/sample_data
+    restart: unless-stopped

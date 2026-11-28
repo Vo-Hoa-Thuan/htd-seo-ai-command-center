@@ -1,0 +1,83 @@
+{
+  "task": "FINAL-TASK-1",
+  "scope": "OFFLINE_FIXTURE_REHEARSAL_ONLY",
+  "production_authorized": false,
+  "runtime_executor_changed": false,
+  "schema_source": "core/models.py",
+  "schema_source_sha256": "d45d3e526cd8b0bc3e5acdcec6a0d5b42db691220a631bcb35a0b650fab637ee",
+  "ddl_set_sha256": "e13b9f0350537075031b5c1cd38ce2e709729385d4d37506738b5b18f1d3a171",
+  "table_count": 16,
+  "tables": [
+    {
+      "name": "growth_baselines",
+      "ddl_sha256": "cb809f2ceb9c11b21a6adbe0405b8031dc28e5db8edee187e2c9a5696b1c5b7d"
+    },
+    {
+      "name": "growth_experiments",
+      "ddl_sha256": "b7cd073ea566fa9cbae22a914a4a1260a78d0ced110f423d8c1da3f657c4f7f9"
+    },
+    {
+      "name": "growth_comparisons",
+      "ddl_sha256": "520800107b75fccec5142215b609e48c86f1fbbb581a4e70add4ad1ec142568c"
+    },
+    {
+      "name": "distribution_channels",
+      "ddl_sha256": "feaa41e627a2eb689f49ede4ed1dfaa3da28228e6ae6a8611224534ae04ff118"
+    },
+    {
+      "name": "distribution_campaigns",
+      "ddl_sha256": "20de9f1dd0781e9e4be86cec3a6f50b8f283f7f0ba49a557c8340cc205b8c211"
+    },
+    {
+      "name": "distribution_items",
+      "ddl_sha256": "897449a912235ba0496239556b877a691cc002fde6b0416fe6341cdac078cce2"
+    },
+    {
+      "name": "distribution_receipts",
+      "ddl_sha256": "9b294430ea2b13bbfbf74379c63e57b4963f2c4b153f6e1aad93ed51c4ee2ac4"
+    },
+    {
+      "name": "distribution_attribution_snapshots",
+      "ddl_sha256": "c07d71171b9b15caed960cfb665237d05bfd2b9cb676aabe3d74d594dc640739"
+    },
+    {
+      "name": "ai_search_observations",
+      "ddl_sha256": "4c4d4a67db7afd14bd4797036cde8e4e1a5d1cfc638e95ff249991b5443fed32"
+    },
+    {
+      "name": "ai_search_proposals",
+      "ddl_sha256": "455b1a0ea820d055a53936c118603e0ce6b8dd71b4eb020651517b919c157984"
+    },
+    {
+      "name": "keyword_intelligence_runs",
+      "ddl_sha256": "464efd2fe3598d93c3b8e87eb70ab2c802b76fc3558c87de3351e0b699297e6b"
+    },
+    {
+      "name": "keyword_editorial_roadmaps",
+      "ddl_sha256": "a1ee5626549db31a545e79f8108a8d8028c48f568b337df66fc459fc5771c752"
+    },
+    {
+      "name": "category_snapshots",
+      "ddl_sha256": "5a9681ce1f55f60be1d8fb3f227681e9bcd4ab28445fd3b72888fa6b9a3ba9e5"
+    },
+    {
+      "name": "category_proposals",
+      "ddl_sha256": "d21d06192367b3468136d7cb89edf04ac59cb53855e7856829d3b9f9c6f40431"
+    },
+    {
+      "name": "category_approvals",
+      "ddl_sha256": "9ea7e2f9bc3b6c07d6147b92ceb5ca266e61c36bce36cca4b21bc7617c84d0bb"
+    },
+    {
+      "name": "category_deployments",
+      "ddl_sha256": "c92b75f1bd03cfeb2afce05a5dd1599ca4663f5f81d5b088fab7c4de80d1268a"
+    }
+  ],
+  "operations": [
+    "original CREATE TABLE IF NOT EXISTS only",
+    "no init_db",
+    "no seeds",
+    "no business DML"
+  ],
+  "readiness": "NO-GO_N1_OPEN"
+}
