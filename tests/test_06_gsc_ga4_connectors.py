@@ -104,17 +104,13 @@ def test_connections_oauth_button_uses_desktop_flow(tmp_path, monkeypatch):
 
 class Test06GscGa4Connectors(unittest.TestCase):
     def setUp(self):
-        self.tmp_db = Path(tempfile.gettempdir()) / "test_06_htd.db"
-        if self.tmp_db.exists():
-            self.tmp_db.unlink()
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.tmp_db = Path(temporary.name) / "test_06_htd.db"
         self.db = DatabaseManager(self.tmp_db)
         self.db.init_db()
         self.gsc = GSCConnector(self.db)
         self.ga4 = GA4Connector(self.db)
-
-    def tearDown(self):
-        if self.tmp_db.exists():
-            self.tmp_db.unlink()
 
     def test_gsc_ga4_mocked_and_canonical_join(self):
         # 1. Empty / unauthenticated live call returns graceful status without crashing
@@ -126,8 +122,9 @@ class Test06GscGa4Connectors(unittest.TestCase):
         self.assertEqual(res_empty["rows_processed"], 0)
 
         # 3. Import DEMO CSVs and verify canonical path joining (strip query string on GA4 landingPagePlusQueryString)
-        self.gsc.import_from_csv(settings.sample_data_dir / "demo_gsc_queries.csv", data_label="DEMO")
-        self.ga4.import_from_csv(settings.sample_data_dir / "demo_ga4_landing.csv", data_label="DEMO")
+        fixtures = Path(__file__).with_name("fixtures")
+        self.gsc.import_from_csv(fixtures / "demo_gsc_queries.csv", data_label="DEMO")
+        self.ga4.import_from_csv(fixtures / "demo_ga4_landing.csv", data_label="DEMO")
 
         joined = self.ga4.get_joined_gsc_ga4_by_url()
         self.assertGreater(len(joined), 5)

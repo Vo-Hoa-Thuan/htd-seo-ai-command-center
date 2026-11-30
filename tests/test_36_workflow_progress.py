@@ -101,6 +101,15 @@ def test_display_uses_latest_result_and_real_blocked_dependency(db):
     assert 'Chấm cơ hội SEO' in result['rows'][5]['Đang làm / Kết quả']
 
 
+def test_guided_stage_is_visible_when_an_explicit_job_exists(db):
+    orch = worker(db)
+    job = orch.submit_job('guided_seo_audit')
+    orch.update_job_status(job, 'COMPLETED')
+    snapshot = workflow_snapshot(db)
+    assert snapshot['stages'][0]['kind'] == 'guided_seo_audit'
+    assert snapshot['rows'][0]['Trạng thái'] == 'Hoàn thành'
+
+
 def test_fragment_refresh_reads_new_checkpoint_without_apis_or_starting_workers():
     db_manager.init_db();RuntimeStore(db_manager).set_state('RUNNING',True)
     job=claimed(db_manager)

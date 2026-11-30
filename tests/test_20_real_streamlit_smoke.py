@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from core.config import settings
+from tests.fixtures.legacy_samples import MASTER
 from core.db import db_manager
 from services.import_excel import ExcelImportService
 
@@ -12,10 +12,10 @@ PAGES = [ROOT / "app.py", *sorted((ROOT / "pages").glob("*.py"))]
 
 
 @pytest.fixture(scope="module", autouse=True)
-def isolated_ui_data():
+def isolated_ui_data(synthetic_legacy_samples):
     db_manager.init_db()
     ExcelImportService(db_manager).import_content_master_workbook(
-        settings.sample_data_dir / "HTD_SEO_AI_CONTENT_MASTER_V2_CHATGPT_2026.xlsx")
+        synthetic_legacy_samples / MASTER)
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda page: page.name)

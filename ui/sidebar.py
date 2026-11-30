@@ -8,12 +8,13 @@ from core.db import db_manager
 from ui.theme import is_dark_mode
 
 
-def render_sidebar(current_page: str = "") -> None:
+def render_sidebar(current_page: str = "", *, show_runtime: bool = True) -> None:
     """Renders the 240-260px structured enterprise sidebar with rich group accents."""
     
-    from core.automation_runtime import RuntimeStore
-    health=RuntimeStore(db_manager).worker_health()
-    st.sidebar.caption('Worker: '+health['status']+' · intent: '+health['intent'])
+    if show_runtime:
+        from core.automation_runtime import RuntimeStore
+        health=RuntimeStore(db_manager).worker_health()
+        st.sidebar.caption('Worker: '+health['status']+' · intent: '+health['intent'])
     # Header Branding
     header_html = textwrap.dedent(f"""
 <div class="htd-sidebar-header">
@@ -52,6 +53,7 @@ Quản trị: <a href="{settings.target_website_url}" target="_blank" style="col
     _nav_link("app.py", "Dashboard", "📊", "dashboard")
     _nav_link("pages/04_Keyword_Opportunities.py", "Cơ hội SEO", "🎯", "opportunities")
     _nav_link("pages/13_SEO_Growth_Center.py", "SEO Growth Center", "🌱", "category-growth")
+    _nav_link("pages/14_Backlink_Discovery.py", "Backlink Discovery", "🔎", "backlink-discovery")
     _nav_link("pages/09_60_Day_Plan.py", "Kế hoạch 60 ngày", "🗓️", "plan")
 
     # 2. CONTENT Group (Violet + Indigo)
@@ -71,6 +73,9 @@ Quản trị: <a href="{settings.target_website_url}" target="_blank" style="col
     st.sidebar.markdown('<div class="htd-sidebar-group-label grp-system"><span class="htd-grp-dot"></span>SYSTEM</div>', unsafe_allow_html=True)
     _nav_link("pages/02_Connections.py", "Kết nối API", "🔌", "connections")
     _nav_link("pages/11_Settings.py", "Cài đặt hệ thống", "⚙️", "settings")
+
+    if not show_runtime:
+        return
 
     # Footer Connection Statuses
     st.sidebar.markdown("<div style='margin-top: 0.5rem;'></div>", unsafe_allow_html=True)

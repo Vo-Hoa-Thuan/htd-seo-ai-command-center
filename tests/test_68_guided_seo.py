@@ -28,10 +28,12 @@ def parent(db, monkeypatch):
     ctx = agent.snapshot(db, 'camera hành trình ô tô')
     value = plan([step('sync_google', {'days': 28})])
     ctx.update(phase='EXECUTION_PLAN', selected_option=value['options'][0])
-    rid, jid = uuid.uuid4().hex, uuid.uuid4().hex
+    rid, jid, analysis_id = (uuid.uuid4().hex for _ in range(3))
     key = agent.digest([agent.VERSION, 'camera hành trình ô tô', ctx, value])
-    db.execute("INSERT INTO agent_requests (request_id,user_request,status,context_json,plan_json,plan_hash,approved_at) VALUES (?,'camera hành trình ô tô','APPROVED',?,?,?,?)",
-               (rid, json.dumps(ctx), json.dumps(value), key, utc_now_iso()))
+    now = utc_now_iso()
+    db.execute("INSERT INTO workflow_jobs (job_id,job_type,status) VALUES (?,'agent_analysis','COMPLETED')", (analysis_id,))
+    db.execute("INSERT INTO agent_requests (request_id,user_request,status,context_json,plan_json,plan_hash,analysis_job_id,approved_at,created_at,updated_at) VALUES (?,'camera hành trình ô tô','APPROVED',?,?,?,?,?,?,?)",
+               (rid, json.dumps(ctx), json.dumps(value), key, analysis_id, now, now, now))
     db.execute("INSERT INTO workflow_jobs (job_id,job_type,status,result_json) VALUES (?,'agent_step','COMPLETED',?)", (jid, json.dumps({'status': 'SUCCESS'})))
     db.execute('INSERT INTO agent_steps VALUES (?,1,?)', (rid, jid))
     return rid

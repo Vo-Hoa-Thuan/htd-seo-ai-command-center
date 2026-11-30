@@ -445,10 +445,14 @@ class ContentGeneratorService:
 
     def _get_all_verified_facts_by_product(self, product_codes: List[str]) -> Dict[str, List[Dict[str, Any]]]:
         """Fetch all verified facts from `product_facts` grouped by `product_code` for deep evidence expansion."""
+        return self.read_verified_product_facts(self.db, product_codes)
+
+    @staticmethod
+    def read_verified_product_facts(db, product_codes: List[str]) -> Dict[str, List[Dict[str, Any]]]:
         if not product_codes:
             return {}
         placeholders = ",".join("?" for _ in product_codes)
-        rows = self.db.fetch_all(
+        rows = db.fetch_all(
             f"""
             SELECT product_code, fact_category, attribute_name, attribute_value, source_file, sheet_name, cell_or_range
             FROM product_facts

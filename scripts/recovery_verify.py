@@ -6,15 +6,15 @@ Usage: python scripts/recovery_verify.py --timeout 60 -- --collect-only -q
 from __future__ import annotations
 
 import argparse
-from contextlib import ExitStack, closing
 import logging
 import os
-from pathlib import Path
 import signal
 import subprocess
 import sys
 import tempfile
 import time
+from contextlib import closing
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -27,59 +27,43 @@ def isolated_pytest_args(args: list[str], session_dir: Path) -> list[str]:
     return [*args, f"--basetemp={session_dir / 'pytest'}"]
 
 
+def synthetic_migration(workspace: Path) -> None:
+    import sqlite3
+
+    from core.db import DatabaseManager
+    from core.models import DDL_STATEMENTS
+
+    legacy = workspace / "legacy-fixture.db"
+    target = workspace / "migration-copy.db"
+    with closing(sqlite3.connect(legacy)) as conn:
+        conn.execute(DDL_STATEMENTS["content_master"])
+        conn.execute("""INSERT INTO content_master
+                     (stt,wp_category,seo_cluster,primary_keyword,normalized_keyword,search_intent,
+                      priority,source_file,source_sheet,source_row)
+                     VALUES (1,'fixture','fixture','fixture','fixture','fixture','1','fixture','fixture',1)""")
+        conn.commit()
+        with closing(sqlite3.connect(target)) as out:
+            conn.backup(out)
+    manager = DatabaseManager(target)
+    original = manager.fetch_one("SELECT * FROM content_master")
+    manager.init_db()
+    manager.init_db()
+    assert manager.fetch_all("SELECT * FROM content_master") == [original]
+    assert manager.fetch_one("PRAGMA integrity_check")["integrity_check"] == "ok"
+    assert not manager.fetch_all("PRAGMA foreign_key_check")
+    print("PASS: synthetic legacy SQLite migration, preservation and idempotent bootstrap")
+
+
 def child(args: list[str]) -> int:
-    import socket
-    import threading
-    import ipaddress
-    from unittest.mock import patch
-
     sys.path.insert(0, str(ROOT))
-    def deny_network(*_args, **_kwargs):
-        raise RuntimeError("OFFLINE_TEST: real network access is forbidden; inject a mock")
+    from scripts.offline_guard import activate
 
-    # Windows asyncio builds its internal wakeup pipe using socketpair's loopback
-    # fallback. Permit only that stdlib operation, never arbitrary HTTP/loopback.
-    original_connect, original_connect_ex = socket.socket.connect, socket.socket.connect_ex
-    original_socketpair = socket.socketpair
-    internal = threading.local()
-    def guarded_connect(sock, address):
-        if getattr(internal, "socketpair", False) and isinstance(address, tuple) and ipaddress.ip_address(address[0]).is_loopback:
-            return original_connect(sock, address)
-        return deny_network()
-    def guarded_connect_ex(sock, address):
-        if getattr(internal, "socketpair", False) and isinstance(address, tuple) and ipaddress.ip_address(address[0]).is_loopback:
-            return original_connect_ex(sock, address)
-        return deny_network()
-    def local_socketpair(*a, **kw):
-        internal.socketpair = True
+    with tempfile.TemporaryDirectory(prefix="htd_recovery_") as tmp:
+        workspace = activate(ROOT, tmp)
         try:
-            return original_socketpair(*a, **kw)
-        finally:
-            internal.socketpair = False
-
-    with tempfile.TemporaryDirectory(prefix="htd_recovery_") as tmp, ExitStack() as cleanup:
-        cleanup.callback(logging.shutdown)
-        os.environ.update(SQLITE_PATH=str(Path(tmp) / "isolated.db"), HTD_OFFLINE_TESTING="1", WRITER_PROVIDER="gemini", GROQ_FREE_REVIEW_MODE="false",
-                          WP_READ_ONLY_MODE="true", ALLOW_AUTOPUBLISH="false",
-                          WP_ALLOW_DIRECT_PUBLISH="false", WP_USERNAME="", WP_APP_PASSWORD="",
-                          GEMINI_API_KEY="", QA_REVIEWER_API_KEY="", GROQ_API_KEY="", SERPAPI_API_KEY="", QA_REVIEWER_PROVIDER="gemini", QA_REVIEWER_MODEL="", SERP_PROVIDER="custom", AUTONOMOUS_MODE="false", ALLOW_HUMAN_APPROVED_WP_DRAFTS="false", GA4_PROPERTY_ID="", APP_SECRET_KEY="",
-                          GOOGLE_OAUTH_TOKEN_FILE=str(Path(tmp) / "absent-token.enc"),
-                          GOOGLE_OAUTH_CLIENT_SECRETS_FILE=str(Path(tmp) / "absent-client.json"))
-        os.environ["HTD_MANUAL_REVIEW_ONLY"] = "false"
-        os.environ["DATABASE_URL"] = "sqlite:///" + str(Path(tmp) / "isolated.db")
-        from offline_guard import install
-        install(ROOT)
-        with patch("dotenv.load_dotenv", return_value=False):
-            from core.config import settings
-        settings.logs_dir = Path(tmp) / "logs"
-        settings.exports_dir = Path(tmp) / "exports"
-        settings.secrets_dir = Path(tmp) / "secrets"
-        with patch.object(socket.socket, "connect", guarded_connect), \
-             patch.object(socket.socket, "connect_ex", guarded_connect_ex), \
-             patch.object(socket, "socketpair", local_socketpair), \
-             patch.object(socket, "getaddrinfo", deny_network):
             if args == ["--static"]:
                 import importlib
+
                 files = [ROOT / "app.py", ROOT / "sitecustomize.py"]
                 for folder in ("core", "connectors", "services", "pages", "ui", "tests", "scripts"):
                     files.extend((ROOT / folder).rglob("*.py"))
@@ -91,28 +75,17 @@ def child(args: list[str]) -> int:
                 print(f"PASS: syntax ({len(files)} files) and core/connector/service/UI imports")
                 return 0
             if args == ["--migration"]:
-                import sqlite3
-                from core.db import DatabaseManager
-                checkpoint = ROOT / "data/backups/recovery_20261106_082506/htd_seo.db"
-                target = Path(tmp) / "migration-copy.db"
-                with closing(sqlite3.connect(checkpoint.as_uri() + '?mode=ro', uri=True)) as source, closing(sqlite3.connect(target)) as out:
-                    source.backup(out)
-                manager = DatabaseManager(target)
-                counts = {table: manager.fetch_one(f'SELECT COUNT(*) AS n FROM {table}')["n"]
-                          for table in ("content_master", "products", "product_facts", "seo_tasks", "article_drafts", "article_versions")}
-                manager.init_db()
-                manager.init_db()
-                for table, count in counts.items():
-                    assert manager.fetch_one(f'SELECT COUNT(*) AS n FROM {table}')["n"] == count
-                assert manager.fetch_one('PRAGMA integrity_check')["integrity_check"] == 'ok'
-                print("PASS: two idempotent initializations on a private SQLite copy; protected row counts unchanged")
+                synthetic_migration(workspace)
                 return 0
-            import pytest
-            # Host addopts can select an external output/basetemp path. Keep
-            # temporary fixture data inside this child session instead.
+            # Host addopts cannot choose paths outside this child session.
             os.environ.pop("PYTEST_ADDOPTS", None)
             os.environ["PYTEST_DEBUG_TEMPROOT"] = tmp
-            return pytest.main(isolated_pytest_args(args, Path(tmp)))
+            os.environ["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+            import pytest
+
+            return pytest.main(isolated_pytest_args(args, workspace))
+        finally:
+            logging.shutdown()
 
 
 def bounded(args: list[str], timeout: float) -> int:

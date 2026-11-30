@@ -1,11 +1,18 @@
 """Application configuration & secret management for HTD SEO AI Command Center."""
-from dataclasses import dataclass, field
 import os
 import re
+import sys
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+_pilot_configuration = os.getenv("HTD_BACKLINK_PILOT_ISOLATED") == "1"
+_test_workspace = None
+if "pytest" in sys.modules or os.getenv("HTD_TEST_ISOLATION") == "1":
+    from scripts.offline_guard import activate
+
+    _test_workspace = activate(BASE_DIR)
 
 PLACEHOLDER_SECRET_KEYS = {
     "",
@@ -15,9 +22,13 @@ PLACEHOLDER_SECRET_KEYS = {
 }
 
 
+def _skip_implicit_config():
+    return _test_workspace is not None or _pilot_configuration or os.getenv('HTD_OFFLINE_TESTING') == '1'
+
+
 def _load_dotenv_if_present() -> None:
     # Test children must remain isolated even when another module reloads config.
-    if os.getenv('HTD_OFFLINE_TESTING') == '1':
+    if _skip_implicit_config():
         return
     env_file = BASE_DIR / ".env"
     if not env_file.exists():
@@ -44,7 +55,7 @@ def reload_gemini_settings(env_file=None) -> bool:
     Offline checks may supply a temporary file; they must never read real .env.
     Existing connector instances retain their credentials until their job ends.
     """
-    if env_file is None and os.getenv('HTD_OFFLINE_TESTING')=='1':
+    if env_file is None and _skip_implicit_config():
         return False
     path=Path(env_file) if env_file is not None else BASE_DIR/'.env'
     if not path.is_file():return False
@@ -61,7 +72,7 @@ def reload_gemini_settings(env_file=None) -> bool:
 
 def reload_writer_settings(env_file=None) -> bool:
     """Reload only explicit writer configuration; preserve all security flags."""
-    if env_file is None and os.getenv('HTD_OFFLINE_TESTING') == '1':
+    if env_file is None and _skip_implicit_config():
         return False
     path = Path(env_file) if env_file is not None else BASE_DIR / '.env'
     if not path.is_file():
@@ -252,9 +263,9 @@ class AppConfig:
     # Default paths
     sample_data_dir: Path = field(default_factory=lambda: BASE_DIR / "sample_data")
     prompts_dir: Path = field(default_factory=lambda: BASE_DIR / "prompts")
-    exports_dir: Path = field(default_factory=lambda: BASE_DIR / "exports")
-    logs_dir: Path = field(default_factory=lambda: BASE_DIR / "logs")
-    secrets_dir: Path = field(default_factory=lambda: BASE_DIR / "secrets")
+    exports_dir: Path = field(default_factory=lambda: (_test_workspace or BASE_DIR) / "exports")
+    logs_dir: Path = field(default_factory=lambda: (_test_workspace or BASE_DIR) / "logs")
+    secrets_dir: Path = field(default_factory=lambda: (_test_workspace or BASE_DIR) / "secrets")
 
     def has_custom_secret_key(self) -> bool:
         return bool(self.app_secret_key and self.app_secret_key.strip() not in PLACEHOLDER_SECRET_KEYS)

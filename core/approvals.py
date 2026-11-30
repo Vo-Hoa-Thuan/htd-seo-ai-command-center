@@ -9,11 +9,14 @@ from core.db import utc_now_iso
 from core.normalization import normalize_url
 
 
+def content_binding_hash(payload):
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
 def payload_hash(draft):
     fields = ("html_content", "seo_title", "meta_description", "slug", "excerpt",
               "primary_keyword", "wp_category", "recommended_action")
-    return hashlib.sha256(json.dumps({k: draft.get(k) for k in fields},
-                                     sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    return content_binding_hash({k: draft.get(k) for k in fields})
 
 
 def validate_qa(draft, db=None):

@@ -142,6 +142,8 @@ def workflow_snapshot(db):
     rows=[];events=[];stages=[];now=utc_now_iso()
     for kind,name in JOB_NAMES.items():
         job=latest.get(kind)
+        if kind=='guided_seo_audit' and not job:
+            continue
         if not job:
             rows.append({'Công đoạn':name,'Trạng thái':'Chưa chạy','Đang làm / Kết quả':'Chưa có lượt thực hiện.','URL đang xử lý':'','Cập nhật (UTC+7)':'Chưa có'})
             stages.append({'kind':kind,'status':'NEW','name':name,'detail':'Chưa có lượt thực hiện.','at':'Chưa có','target':''})

@@ -16,6 +16,7 @@ from core.logging_utils import get_logger
 from core.automation_runtime import RuntimeStore
 from core.config import settings
 from core.orchestrator import orchestrator
+from core.schedule_time import next_schedule_time
 
 logger = get_logger("scheduler")
 
@@ -184,13 +185,10 @@ class JobScheduler:
         if last_run is None:
             return True
         try:
-            last_dt = datetime.fromisoformat(last_run.replace(" UTC", "+00:00"))
-            if last_dt.tzinfo is None:
-                last_dt = last_dt.replace(tzinfo=timezone.utc)
+            next_dt = next_schedule_time(last_run, timedelta(hours=schedule["interval_hours"]))
         except Exception:
             return True
-        interval = timedelta(hours=schedule["interval_hours"])
-        return datetime.now(timezone.utc) >= last_dt + interval
+        return datetime.now(timezone.utc) >= next_dt
 
     def check_and_trigger(self) -> List[str]:
         """Fence concurrent ticks, including callers outside the background loop."""
@@ -242,10 +240,7 @@ class JobScheduler:
             last_run = self._get_last_run(schedule["name"], schedule.get("job_type", ""))
             if last_run:
                 try:
-                    last_dt = datetime.fromisoformat(last_run.replace(" UTC", "+00:00"))
-                    if last_dt.tzinfo is None:
-                        last_dt = last_dt.replace(tzinfo=timezone.utc)
-                    next_dt = last_dt + timedelta(hours=schedule["interval_hours"])
+                    next_dt = next_schedule_time(last_run, timedelta(hours=schedule["interval_hours"]))
                     next_run = next_dt.strftime("%Y-%m-%d %H:%M UTC")
                     overdue = datetime.now(timezone.utc) >= next_dt
                 except Exception:
