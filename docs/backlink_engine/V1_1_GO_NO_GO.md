@@ -18,3 +18,7 @@ Nhập offline, phân lớp cơ hội và bằng chứng, SQLite local, UI/CSV v
 Transport LIVE của provider đang khóa; SearXNG, Overpass và Brave được nghiệm thu với file JSON đã có. Pilot nguồn cần URL hoặc export thật và một manifest mới được phê duyệt. Cơ chế che credential dựa trên các mẫu phổ biến. Các nhóm domain dùng hostname chuẩn hóa.
 
 [Triển khai và checkpoint](V1_1_MULTI_SOURCE_IMPLEMENTATION.md) · [Provider matrix](V1_1_PROVIDER_MATRIX.md) · [Kiểm thử](V1_1_TEST_REPORT.md) · [Đề xuất pilot nguồn](V1_1_BACKLINK_PILOT_APPROVAL.md)
+
+## Quyết định bàn giao cuối ngày 30/11/2026
+
+Bản local và manual-assisted đạt GO. Vận hành có kiểm soát là CONDITIONAL_GO. Một truy vấn Tavily đã xác minh LIVE, batch đầy đủ FAIL. Stage B và ba truy vấn Tavily chưa thử có biểu phê duyệt riêng. Ollama đã có suy luận loopback, Blogger LIVE chờ cấu hình và scheduler chỉ có bằng chứng local. Production write NO_GO. GitHub chờ duyệt chính xác danh sách file. [Quyết định](MANAGEMENT_REPORT_20261130.md) · [Phạm vi Tavily](FINAL_OPERATIONAL_RELEASE.md) · [Stage B](STAGE_B_VERIFICATION_APPROVAL.md) · [Phạm vi Git](RELEASE_MANIFEST.md)

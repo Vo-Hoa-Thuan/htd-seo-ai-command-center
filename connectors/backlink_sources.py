@@ -12,7 +12,7 @@ from services.backlink_pilot_observations import evidence_text as redact_evidenc
 ATTRIBUTION = "© OpenStreetMap contributors (ODbL 1.0) — https://opendatacommons.org/licenses/odbl/1-0/"
 _SECRET_TEXT = re.compile(
     r'(?i)\b(?:Bearer\s+[^\s<>,;]+|(?:access[_-]?token|api[_-]?key|password|client[_-]?secret)'
-    r'\s*[:=]\s*[^\s<>,;]+|AIza[\w-]{35}|ghp_[a-z0-9]{36}|sk-proj-[\w-]{30,})'
+    r'\s*[:=]\s*[^\s<>,;]+|AIza[\w-]{35}|ghp_[a-z0-9]{36}|sk-proj-[\w-]{30,}|tvly-[\w-]{20,})'
 )
 
 
@@ -83,6 +83,8 @@ PROVIDERS = {source.name: source for source in (
                "CONFIGURATION_REQUIRED", "0 khi nhập file; fair use hoặc chi phí tự host", "Ngày snapshot", 1, 10),
     DataSource("BRAVE", "Brave Search API", "json", "JSON đã xuất hợp lệ; sử dụng API cần key và phê duyệt riêng",
                "BLOCKED", "0 khi nhập file; API có thanh toán theo lượt", "Ngày snapshot", 5, 3),
+    DataSource("TAVILY", "Tavily Search", "json", "Khóa server và xác nhận quota miễn phí",
+               "CONFIGURATION_REQUIRED", "1 credit/search basic trong quota free", "Ngày snapshot", 5, 3),
     DataSource("MANUAL", "Nguồn do người dùng cung cấp", "csv", "CSV source_url,target_url; chỉ lưu nhận định",
                "UNSUPPORTED", "0", "Ngày nguồn nếu người dùng cung cấp"),
     DataSource("AHREFS", "Ahrefs", "", "Adapter chưa triển khai", "UNSUPPORTED", "Không phát sinh", "N/A"),
@@ -191,7 +193,9 @@ def _osm_row(row):
             or type(oid) is not int or not 0 < oid < 2**63):
         raise ValueError("INVALID_OSM_OBJECT")
     shop = tags.get("shop")
-    if not isinstance(shop, str) or shop not in categories:
+    electrical = tags.get("service:vehicle:electrical") == "yes" or tags.get("service:vehicle:audio") == "yes"
+    category = "AUTOMOTIVE_ELECTRONICS" if electrical else categories.get(shop) if isinstance(shop, str) else None
+    if category is None:
         return None
     url = tags.get("website") or tags.get("contact:website") or ""
     claim = Claim.create(source=url) if url else None
@@ -199,7 +203,7 @@ def _osm_row(row):
         raise ValueError("UNSAFE_PROVIDER_URL")
     return Record("BUSINESS_OPPORTUNITY", source_url=claim.source if claim else "",
                   domain=claim.domain if claim else "", evidence_url=f"https://www.openstreetmap.org/{kind}/{oid}",
-                  title=evidence_text(tags.get("name")), category=categories[shop])
+                  title=evidence_text(tags.get("name")), category=category)
 
 
 def import_snapshot(provider, raw):
@@ -232,4 +236,7 @@ def overpass_query(south, west, north, east):
             or north - south > .25 or east - west > .25):
         raise ValueError("OVERPASS_BBOX_OUT_OF_BOUNDS")
     box = ",".join(f"{n:.6f}" for n in coordinates)
-    return f'[out:json][timeout:15];nwr["shop"~"^(car|car_repair|car_parts|tyres)$"]({box});out tags 200;'
+    return (
+        f'[out:json][timeout:15];(nwr["shop"~"^(car|car_repair|car_parts|tyres)$"]({box});'
+        f'nwr["service:vehicle:electrical"="yes"]({box});nwr["service:vehicle:audio"="yes"]({box}););out tags 200;'
+    )

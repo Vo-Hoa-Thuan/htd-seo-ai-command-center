@@ -1,6 +1,7 @@
 """Local intelligence and monitoring controls on the existing Backlink page."""
 from collections import Counter
 from datetime import UTC, datetime
+import sqlite3
 
 import streamlit as st
 
@@ -12,6 +13,8 @@ from services.backlink_intelligence import (
     rank_opportunities,
     save_anchor_option,
 )
+from core.config import _test_workspace
+from services.backlink_live_discovery import SOURCE_COLUMNS, discovery_workspace, source_monitoring
 from services.backlink_monitoring import BacklinkMonitor
 
 _FIELDS = (
@@ -132,6 +135,17 @@ def _anchors(engine, keyword, target, rows):
 
 
 def _monitoring(monitor, target):
+    location = (_test_workspace / "discovery") if _test_workspace is not None else discovery_workspace()
+    try:
+        live = source_monitoring(location, target)
+    except (OSError, ValueError, sqlite3.Error):
+        st.warning("Chưa đọc được sổ quan sát LIVE.")
+        live = []
+    if live:
+        st.caption("Quan sát LIVE đã duyệt · Lịch kiểm tra ngoài tiếp theo cần phê duyệt mới.")
+        st.dataframe(live, hide_index=True)
+        st.download_button("Tải CSV lịch sử nguồn LIVE", safe_csv(live, (*SOURCE_COLUMNS, "monitoring_status", "next_check")),
+                           "live-source-history.csv", "text/csv")
     st.caption("Kiểm tra bằng HTTP fixture. Tín hiệu indexability chỉ mô tả kỹ thuật của trang trong mẫu.")
     with st.form("backlink_monitor_schedule"):
         source = st.text_input("URL nguồn cần theo dõi", max_chars=2048)
@@ -173,8 +187,8 @@ def render_backlink_intelligence(engine, keyword, target):
     selected = st.session_state.get("backlink_selected_run")
     preferred = selected[1] if selected and selected[0] == (keyword, target) else None
     ids = [r["id"] for r in runs]
-    st.subheader("Backlink Intelligence")
-    st.caption(f"{'LOCAL' if engine.storage_mode == 'LOCAL_PERSISTENT' else 'FIXTURE'} · LIVE BLOCKED")
+    st.subheader("Backlink Intelligence", anchor="backlink-intelligence")
+    st.caption(f"{'LOCAL' if engine.storage_mode == 'LOCAL_PERSISTENT' else 'FIXTURE'} · Lịch crawl LIVE cần phê duyệt riêng")
     run = None
     rows = []
     if ids:

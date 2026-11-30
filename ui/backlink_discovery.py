@@ -36,8 +36,20 @@ def _select_run(label, entries):
     return st.selectbox(label, ["", *options], format_func=lambda k: options.get(k, "Chưa chọn"))
 
 
+def _suggest_campaign(keyword, target):
+    st.session_state["backlink_workflow_keyword"] = keyword
+    st.session_state["backlink_workflow_target"] = target
+
+
 def render_backlink_discovery(engine):
     st.title("Backlink Discovery")
+    st.subheader("Chọn chiến dịch")
+    campaigns = st.columns(2)
+    campaigns[0].button("Camera hành trình ô tô", on_click=_suggest_campaign,
+                        args=("camera hành trình ô tô", CAMERA))
+    campaigns[1].button("Android Box ô tô", on_click=_suggest_campaign, args=("android box ô tô", ANDROID))
+    st.markdown("[Chọn nguồn LIVE và xác minh](#kham-pha-live) · [Tạo nội dung và duyệt](#backlink-content-studio) · "
+                "[Xuất bản nháp](#backlink-content-studio) · [Theo dõi kết quả](#backlink-intelligence)")
     st.session_state.backlink_intelligence_scope = None
     storage = ("SQLite local · giữ sau khi khởi động lại" if engine.storage_mode == "LOCAL_PERSISTENT"
                else "SQLite tạm · chỉ trong phiên")
@@ -45,8 +57,9 @@ def render_backlink_discovery(engine):
     with st.expander("Keyword ưu tiên"):
         st.write(" · ".join(PRIORITY_KEYWORDS))
     cols = st.columns(2)
-    keyword = cols[0].text_input("Keyword", PRIORITY_KEYWORDS[0], max_chars=160)
-    chosen = cols[1].selectbox("URL SEO mục tiêu", ["Gợi ý theo keyword", CAMERA, ANDROID, "URL HTD khác"])
+    keyword = cols[0].text_input("Keyword", PRIORITY_KEYWORDS[0], max_chars=160, key="backlink_workflow_keyword")
+    chosen = cols[1].selectbox("URL SEO mục tiêu", ["Gợi ý theo keyword", CAMERA, ANDROID, "URL HTD khác"],
+                              key="backlink_workflow_target")
     try:
         if chosen == "URL HTD khác":
             target = htd_target(st.text_input("URL HTD", max_chars=2048))
@@ -73,6 +86,7 @@ def render_backlink_discovery(engine):
             except ValueError:
                 st.error("Nhập hostname hoặc URL hợp lệ của đối thủ.")
 
+    st.subheader("Chọn nguồn tìm kiếm")
     provider = st.selectbox("Data provider", ["Danh sách thủ công", "Fixture", "CSV backlink", "GSC Links export", "Backlink API"])
     selected = None
     if provider == "Danh sách thủ công":

@@ -341,3 +341,18 @@ def test_streamlit_studio_save_preview_and_manual_mock_queue(monkeypatch):
     next(w for w in app.button if w.label == "Chạy mục đã duyệt (MOCK)").click().run(timeout=20)
     assert not app.exception
     assert any('"status": "DRAFT"' in item.value for item in app.json)
+
+
+def test_human_publication_receipt_requires_review_and_stays_unverified(local):
+    engine, _ = local
+    studio = EditorialStudio(engine)
+    args = (KEY,CAMERA,"https://review.example/post","article-1","OTHER")
+    with pytest.raises(PermissionError):
+        studio.record_publication_receipt(*args, EDITOR, confirmed=True)
+    with pytest.raises(PermissionError):
+        studio.record_publication_receipt(*args, REVIEWER)
+    assert studio.record_publication_receipt(*args, REVIEWER, confirmed=True)
+    assert not studio.record_publication_receipt(*args, REVIEWER, confirmed=True)
+    receipt, = EditorialStudio(engine).publication_receipts(KEY, CAMERA)
+    assert receipt["label"] == "IMPORTED" and receipt["review"] == "HUMAN_REVIEWED"
+    assert receipt["verification"] == "UNVERIFIED"

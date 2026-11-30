@@ -11,11 +11,13 @@ from connectors.backlink_publish_mock import (
     MockOAuthConfig,
 )
 from services.backlink_editorial import (
+    OUTPUT_LENGTHS,
     PLATFORMS,
     STYLES,
     EditorialStudio,
     format_proposal,
 )
+from services.backlink_evidence import safe_csv
 from services.backlink_outreach import OutreachManager
 from services.backlink_publication import Operator, PublicationQueue
 
@@ -38,12 +40,19 @@ def _content(studio, keyword, target):
         opportunity = st.selectbox("Cơ hội nguồn cho bản nháp", ["", *run_labels],
                                    format_func=lambda key: run_labels.get(key, "Theo keyword và URL đang chọn"))
         product = st.text_input("Mã sản phẩm đã có bằng chứng local", max_chars=60)
-        mode = st.selectbox("Cách tạo nội dung", ["FIXTURE", "LOCAL", "OLLAMA"])
+        modes = ["FIXTURE", "LOCAL"]
+        if os.getenv("HTD_BACKLINK_ENABLE_OLLAMA") == "1":
+            modes.append("OLLAMA")
+        else:
+            st.caption("Ollama đang tắt. Có thể nhập tay và xuất bản nháp.")
+        mode = st.selectbox("Cách tạo nội dung", modes)
+        length = st.selectbox("Độ dài bản nháp Ollama", tuple(OUTPUT_LENGTHS), index=1,
+                              disabled="OLLAMA" not in modes)
         manual = st.text_area("Nội dung nhập tay", max_chars=12000)
         save = st.form_submit_button("Tạo bản nháp Backlink")
     if save:
         draft = _invoke(studio.prepare, platform, kind, keyword, target, opportunity=opportunity, product=product,
-                        body=manual if mode == "LOCAL" else None, mode=mode)
+                        body=manual if mode == "LOCAL" else None, mode=mode, output_tokens=OUTPUT_LENGTHS[length])
         if draft and (key := _invoke(studio.save, draft)):
             st.session_state.backlink_editorial_last = key
     drafts = studio.drafts()
@@ -210,17 +219,38 @@ def _publication(queue, choices, actor):
         st.json(queue.history(), expanded=False)
 
 
+def _manual_receipts(studio, keyword, target, actor):
+    st.caption("Ghi chứng từ bài đã đăng thủ công. Nhãn IMPORTED, backlink chưa xác minh.")
+    with st.form("manual-publication-receipt"):
+        source = st.text_input("URL bài đã đăng")
+        reference = st.text_input("Mã chứng từ", max_chars=64)
+        platform = st.selectbox("Nền tảng", (*PLATFORMS[:-1], "OTHER"))
+        confirmed = st.checkbox("Tôi đã đối chiếu URL và chứng từ")
+        logged = st.form_submit_button("Ghi chứng từ đã rà soát", disabled=actor.role != "REVIEWER")
+    if logged:
+        created = _invoke(studio.record_publication_receipt, keyword, target, source, reference, platform,
+                          actor, confirmed=confirmed)
+        if created is not None:
+            st.info("Đã lưu chứng từ." if created else "Chứng từ đã có.")
+    if rows := studio.publication_receipts(keyword, target):
+        st.dataframe(rows, hide_index=True)
+        fields = tuple(rows[0])
+        st.download_button("Tải CSV chứng từ", safe_csv(rows, fields), "manual-publication-receipts.csv", "text/csv")
+
+
 def render_backlink_editorial(engine, keyword, target):
     reviewer = (os.getenv("HTD_BACKLINK_MOCK_REVIEWER") == "1"
                 and st.get_option("server.address") in {"127.0.0.1", "::1", "localhost"})
     actor = Operator("local-workstation", "REVIEWER" if reviewer else "EDITOR")
-    st.subheader("Backlink Content Studio")
-    content, outreach, publish, providers = st.tabs(["Bản nháp và QA", "Outreach Manager", "Duyệt và Publisher", "Cấu hình"])
+    st.subheader("Backlink Content Studio", anchor="backlink-content-studio")
+    content, outreach, publish, receipts, providers = st.tabs(["Bản nháp và QA", "Outreach Manager", "Duyệt và Publisher", "Chứng từ thủ công", "Cấu hình"])
     with providers:
         blogger = st.checkbox("Dùng cấu hình Blogger OAuth giả lập", key="backlink_blogger_mock")
         st.write("WORDPRESS · MOCK allowlist publisher.example. htd.net.vn chỉ đọc.")
         st.write("AI · " + ("LOCAL Ollama theo cấu hình HTD" if os.getenv("HTD_BACKLINK_ENABLE_OLLAMA") == "1" else "BLOCKED_BY_CONFIGURATION"))
-        st.caption("FIXTURE và nhập tay có thể dùng ngay. LIVE publishing và gửi mail đang BLOCKED.")
+        st.caption("FIXTURE và nhập tay dùng được ngay. Gửi mail tự động đang tắt.")
+        st.button("Tạo bản nháp Blogger LIVE", disabled=True,
+                  help="Cần OAuth Blogger, blog được cấp quyền và phê duyệt đúng nội dung, đích.")
         st.caption(f"Quyền workstation local · {actor.role}")
     oauth = BloggerMockOAuth(MockOAuthConfig("blogger-demo", "fixture-client"),
                              "HTD Phase 04 fixture encryption; synthetic data only") if blogger else None
@@ -228,5 +258,10 @@ def render_backlink_editorial(engine, keyword, target):
         choices = _content(EditorialStudio(engine), keyword, target)
     with outreach:
         _outreach(OutreachManager(engine), keyword, target, actor)
+    with receipts:
+        manual_reviewer = reviewer or (os.getenv("HTD_BACKLINK_MANUAL_REVIEWER") == "1"
+                                       and st.get_option("server.address") in {"127.0.0.1", "::1", "localhost"})
+        manual_operator = Operator("local-workstation", "REVIEWER" if manual_reviewer else "EDITOR")
+        _manual_receipts(EditorialStudio(engine), keyword, target, manual_operator)
     with publish:
         _publication(PublicationQueue(engine, blogger_oauth=oauth), choices, actor)

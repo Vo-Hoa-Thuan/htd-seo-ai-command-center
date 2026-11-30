@@ -1,4 +1,50 @@
-# Manifest phát hành HTD Backlink Engine Pro V1.0
+# Manifest phát hành HTD Backlink Engine Pro V1.1
+
+**READY_FOR_APPROVAL** trên nhánh `feature/htd-backlink-engine`. Base `7cef9e15685d8a7b968b7e85b183b2252c4d8f17`. Index rỗng. Danh sách chính xác gồm **35 file** dưới đây. Thông điệp đề xuất `feat(backlink): finalize HTD Backlink Engine Pro v1.1 operational release`.
+
+## File xin duyệt
+
+- `connectors/backlink_live_provider.py`
+- `connectors/backlink_sources.py`
+- `core/backlink_discovery_scope.py`
+- `docs/backlink_engine/FINAL_ACCEPTANCE_REPORT.md`
+- `docs/backlink_engine/FINAL_DISCOVERY_RECOVERY.md`
+- `docs/backlink_engine/FINAL_OPERATIONAL_RELEASE.md`
+- `docs/backlink_engine/MANAGEMENT_REPORT_20261130.md`
+- `docs/backlink_engine/OPERATIONAL_RELEASE_STATUS.md`
+- `docs/backlink_engine/RELEASE_MANIFEST.md`
+- `docs/backlink_engine/SEARXNG_DEPLOYMENT_REPORT.md`
+- `docs/backlink_engine/STAGE_A_LIVE_DISCOVERY_REPORT.md`
+- `docs/backlink_engine/STAGE_A_REAL_OPPORTUNITIES.md`
+- `docs/backlink_engine/STAGE_B_VERIFICATION_APPROVAL.md`
+- `docs/backlink_engine/TAVILY_LIVE_APPROVAL.md`
+- `docs/backlink_engine/TAVILY_LIVE_DISCOVERY_REPORT.md`
+- `docs/backlink_engine/TAVILY_SETUP_VI.md`
+- `docs/backlink_engine/USER_OPERATION_GUIDE_VI.md`
+- `docs/backlink_engine/V1_1_DISCOVERY_APPROVAL.md`
+- `docs/backlink_engine/V1_1_GO_NO_GO.md`
+- `docs/backlink_engine/V1_1_LIVE_DISCOVERY_GO_NO_GO.md`
+- `docs/backlink_engine/V1_1_LIVE_DISCOVERY_IMPLEMENTATION.md`
+- `docs/backlink_engine/V1_1_LIVE_DISCOVERY_TEST_REPORT.md`
+- `docs/backlink_engine/V1_1_PROVIDER_SETUP_VI.md`
+- `pages/14_Backlink_Discovery.py`
+- `scripts/backlink_discovery_pilot.py`
+- `services/backlink_editorial.py`
+- `services/backlink_live_discovery.py`
+- `services/backlink_multi_source.py`
+- `services/searxng_deployment.py`
+- `tests/test_76_backlink_editorial_publishing.py`
+- `tests/test_82_backlink_live_discovery.py`
+- `ui/backlink_discovery.py`
+- `ui/backlink_editorial.py`
+- `ui/backlink_intelligence.py`
+- `ui/backlink_live_discovery.py`
+
+Preflight file list và mẫu token đạt. Loại `.env`, credential, OAuth, SQLite, logs, dữ liệu khách, file tạm và venv. Không có dependency mới hoặc migration production trong phạm vi. Cần phê duyệt riêng trước khi stage, commit hoặc push. [Báo cáo vận hành](FINAL_OPERATIONAL_RELEASE.md)
+
+## Phạm vi lưu trữ V1.0
+
+### Manifest phát hành HTD Backlink Engine Pro V1.0
 
 **Ứng viên local** trên nhánh `feature/htd-backlink-engine`, mốc `9280cbe747fe45503179a8fbebde9a43d3ccda98`. Phạm vi đề xuất gồm 87 đường dẫn trong working tree, với 13 file tracked đã sửa và 74 file mới. Index còn trống. Preflight kiểm tra tên file và các mẫu khóa phổ biến. Lệnh chạy, hash và testcase nằm trong [báo cáo readiness](LIVE_ACTIVATION_READINESS.md).
 

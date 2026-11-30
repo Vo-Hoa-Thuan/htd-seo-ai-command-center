@@ -15,6 +15,7 @@ from services.content_qa import compute_shingle_jaccard
 PLATFORMS = ("OTOSAIGON", "TINHTE", "BLOGGER", "WORDPRESS", "EMAIL")
 DISCLOSURE = "Nội dung do HTD chuẩn bị. Liên kết dẫn đến tài nguyên của HTD."
 TASK_LIMIT, DAILY_LIMIT, MONTHLY_LIMIT = 8000, 12000, 120000
+OUTPUT_LENGTHS = {"Ngắn": 320, "Tiêu chuẩn": 650, "Chi tiết": 1000}
 STYLES = {
     "EDITORIAL": ("Cách tự đánh giá thiết bị cho xe", "Chủ xe", "Tìm hiểu",
                   "Bắt đầu từ hành trình thường ngày. Ghi lại khi nào cần xem lại hình ảnh và ai sẽ sử dụng thiết bị.",
@@ -127,6 +128,47 @@ class EditorialStudio:
     def __init__(self, engine):
         self.engine, self.db = engine, engine.db
 
+    def record_publication_receipt(self, keyword, target, source, receipt, platform, actor, *, confirmed=False):
+        """Store a reviewer's report about an externally published page, without a fetch."""
+        from connectors.backlink_sources import safe_source_url, evidence_text
+        from core.backlink_urls import normalize_external_url
+        from services.backlink_evidence import hostname, is_htd_host
+        from services.backlink_publication import Operator
+
+        if type(actor) is not Operator or confirmed is not True:
+            raise PermissionError("EXPLICIT_RECEIPT_REVIEW_REQUIRED")
+        actor.require_reviewer()
+        keyword, target = self.engine._scope(keyword, target)
+        source = normalize_external_url(source)
+        if (is_htd_host(hostname(source)) or not safe_source_url(source) or not safe_source_url(target)
+                or evidence_text(actor.identity) != actor.identity
+                or platform not in (*PLATFORMS[:-1], "OTHER")
+                or not re.fullmatch(r"[A-Za-z0-9_.-]{1,64}", receipt) or evidence_text(receipt) != receipt):
+            raise ValueError("INVALID_MANUAL_PUBLICATION_RECEIPT")
+        key = content_binding_hash({"keyword": keyword, "target": target, "source": source,
+                                    "platform": platform, "receipt": receipt})
+        with self.db.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("""CREATE TABLE IF NOT EXISTS backlink_manual_publication_receipts (
+                id TEXT PRIMARY KEY, keyword TEXT NOT NULL, target_url TEXT NOT NULL, source_url TEXT NOT NULL,
+                platform TEXT NOT NULL, receipt TEXT NOT NULL, reviewer TEXT NOT NULL, recorded_at TEXT NOT NULL
+            )""")
+            added = conn.execute("""INSERT OR IGNORE INTO backlink_manual_publication_receipts
+                      VALUES (?,?,?,?,?,?,?,?)""", (key, keyword, target, source, platform, receipt, actor.identity,
+                                                   self.engine.now().isoformat())).rowcount
+            if added:
+                self.engine._audit(conn, "MANUAL_PUBLICATION_RECEIPT", key, {"platform": platform}, "IMPORTED_UNVERIFIED")
+        return bool(added)
+
+    def publication_receipts(self, keyword, target):
+        keyword, target = self.engine._scope(keyword, target)
+        if not self.db.fetch_one("SELECT 1 FROM sqlite_master WHERE name='backlink_manual_publication_receipts'"):
+            return []
+        rows = self.db.fetch_all("""SELECT source_url,target_url,platform,receipt,reviewer,recorded_at
+                                    FROM backlink_manual_publication_receipts WHERE keyword=? AND target_url=?
+                                    ORDER BY recorded_at DESC,id""", (keyword, target))
+        return [{"label": "IMPORTED", "review": "HUMAN_REVIEWED", "verification": "UNVERIFIED", **r} for r in rows]
+
     def _facts(self, product):
         product = _text(product, 60)
         if not product or not self.db.fetch_one("SELECT 1 FROM sqlite_master WHERE name='product_facts'"):
@@ -145,9 +187,11 @@ class EditorialStudio:
                 continue
         return output
 
-    def prepare(self, platform, kind, keyword, target, *, opportunity="", product="", title="", body=None, mode="FIXTURE"):
+    def prepare(self, platform, kind, keyword, target, *, opportunity="", product="", title="", body=None, mode="FIXTURE", output_tokens=650):
         if platform not in PLATFORMS or kind not in STYLES or mode not in {"FIXTURE", "LOCAL", "OLLAMA"}:
             raise ValueError("UNSUPPORTED_PROPOSAL")
+        if type(output_tokens) is not int or output_tokens not in OUTPUT_LENGTHS.values():
+            raise ValueError("INVALID_OUTPUT_LENGTH")
         key, url = keyword_key(_text(keyword, 160)), htd_target(target)
         if not key:
             raise ValueError("KEYWORD_REQUIRED")
@@ -162,7 +206,10 @@ class EditorialStudio:
         if body is not None:
             text, mode = _text(body, 12000), "LOCAL"
         elif mode == "OLLAMA":
-            text = self._generate({"platform": platform, "kind": kind, "keyword": key, "evidence": facts})
+            request = {"platform": platform, "kind": kind, "keyword": key, "evidence": facts}
+            if output_tokens != 650:
+                request["max_output_tokens"] = output_tokens
+            text = self._generate(request)
         elif facts:
             text += "\n\nTài liệu đã xác minh: " + "; ".join(f"{f['name']} — {f['value']}" for f in facts)
         elif mode == "LOCAL":
@@ -183,7 +230,8 @@ class EditorialStudio:
 
         instruction = "Viết bài tiếng Việt hữu ích. Chỉ sử dụng bằng chứng đã cho. Không bịa thông số, trải nghiệm, liên kết hay lời chứng thực."
         prompt = json.dumps(request, ensure_ascii=False, sort_keys=True)
-        reserve = len((instruction + "\n" + prompt).encode()) + 256 + 650
+        output_tokens = request.get("max_output_tokens", 650)
+        reserve = len((instruction + "\n" + prompt).encode()) + 256 + output_tokens
         if reserve > TASK_LIMIT:
             raise PermissionError("TOKEN_BUDGET_EXCEEDED")
         key = content_binding_hash([instruction, request, settings.ollama_model_name, settings.ollama_base_url])
@@ -215,7 +263,7 @@ class EditorialStudio:
                          state='RESERVED',body=NULL""", (key, reserve, now.isoformat()))
         try:
             answer = OllamaLLMConnector(db=self.db).generate_with_evidence(
-                instruction, prompt, max_output_tokens=650, job_id=key, module="BACKLINK_EDITORIAL",
+                instruction, prompt, max_output_tokens=output_tokens, job_id=key, module="BACKLINK_EDITORIAL",
             )
             if answer["status"] != "LOCAL_OLLAMA" or answer.get("cost_usd") != 0:
                 raise PermissionError("LOCAL_GENERATION_NOT_VERIFIED")

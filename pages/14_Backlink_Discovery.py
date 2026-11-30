@@ -10,6 +10,7 @@ from ui.backlink_campaign import render_backlink_campaigns
 from ui.backlink_discovery import render_backlink_discovery
 from ui.backlink_editorial import render_backlink_editorial
 from ui.backlink_intelligence import render_backlink_intelligence
+from ui.backlink_live_discovery import render_live_discovery
 from ui.backlink_pilot import render_backlink_pilot
 from ui.backlink_sources import render_multi_source
 from ui.sidebar import render_sidebar
@@ -30,6 +31,7 @@ try:
     render_backlink_campaigns(engine)
     render_backlink_pilot()
     render_multi_source(engine)
+    render_live_discovery()
 except PermissionError:
     st.error("STORAGE_ISOLATION_BLOCKED · Đã chặn SQLite Backlink vì chưa xác minh được cách ly.")
     st.stop()
